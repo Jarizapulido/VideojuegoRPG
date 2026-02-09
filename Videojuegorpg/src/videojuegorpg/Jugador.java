@@ -18,7 +18,6 @@ public class Jugador implements Serializable, HUD{
 
     private String nombre, clases;
     private int PS, PSMax, PA, PM, PMMax, vel, gold, armor, nivel;
-    private int[] inventario;
     private boolean turno, quemado;
     private static final long serialVersionUID = 1L;
 
@@ -37,26 +36,7 @@ public class Jugador implements Serializable, HUD{
         this.PSMax = 20;
         this.turno = false;
         this.quemado = false;
-        this.inventario = new int[10];
 
-    }
-
-    /**
-     * Método Getter del atributo inventario
-     *
-     * @return Devuelve el array del inventario
-     */
-    public int[] getInvetario() {
-        return inventario;
-    }
-
-    /**
-     * Método Setter del inventario
-     *
-     * @param invetario Introduce un array para cambiar el atributo del jugador
-     */
-    public void setInvetario(int[] invetario) {
-        this.inventario = invetario;
     }
 
     /**
@@ -363,10 +343,6 @@ public class Jugador implements Serializable, HUD{
                 + "   VEL: " + vel
                 + "   QUEMADO: " + quemado
                 + "   GOLD: " + gold + "\n";
-
-        texto += "POTIONS:   VIDA: x" + inventario[0]
-                + "   MANA: x" + inventario[1]
-                + "   FUEGO: x" + inventario[2] + "\n";
 
         texto += "------------------------------------------\n";
 
@@ -884,87 +860,6 @@ public class Jugador implements Serializable, HUD{
 
     }
 
-    /**
-     * Método que permite utilizar un objeto consumible dentro y fuera de
-     * combate
-     */
-    public void usarObjeto() {
-        enum pociones {
-            vida,
-            mana,
-            fuego
-        }
-        pociones p;
-
-        System.out.println("===============================================");
-        System.out.println("  ___                      _             _       \n"
-                + " |_ _|_ ____   _____ _ __ | |_ __ _ _ __(_) ___  \n"
-                + "  | || '_ \\ \\ / / _ \\ '_ \\| __/ _` | '__| |/ _ \\ \n"
-                + "  | || | | \\ V /  __/ | | | || (_| | |  | | (_) |\n"
-                + " |___|_| |_|\\_/ \\___|_| |_|\\__\\__,_|_|  |_|\\___/ \n"
-                + "                                                 ");
-        System.out.println("===============================================\n");
-        System.out.println(
-                "         VIDA(" + inventario[0] + ")                MANA(" + inventario[1] + ")                     FUEGO(" + inventario[2] + ")\n"
-                + "       (~~)                         (~~)                           (~~)\n"
-                + "      (    )                       (    )                         (    )\n"
-                + "      ( VV )                       ( MM )                         ( FF )\n"
-                + "      (____)                       (____)                         (____)\n"
-                + "                                                              \n"
-        );
-        String o = teclado.nextLine().toLowerCase();
-        p = pociones.valueOf(o);
-
-        switch (p) {
-            case vida:
-                if (inventario[0] > 0) {
-                    System.out.println("Te has bebido una pocion de vida \n");
-                    if (PS + 10 > PSMax) {
-                        PS = PSMax;
-                    } else {
-                        PS += 10;
-                    }
-                    inventario[0]--;
-                } else {
-                    System.out.println("No tienes pociones de vida \n");
-                }
-
-                break;
-            case mana:
-                if (inventario[1] > 0) {
-                    System.out.println("Te has bebido una pocion de mana \n");
-                    if (PM + 15 > PMMax) {
-                        PM = PMMax;
-
-                    } else {
-                        PM += 15;
-                    }
-                    inventario[1]--;
-                } else {
-                    System.out.println("No tienes pociones de mana \n");
-                }
-
-                break;
-
-            case fuego:
-                if (inventario[2] > 0) {
-                    System.out.println("Te has bebido una pocion antiquemaduras \n");
-                    quemado = false;
-                    inventario[2]--;
-                } else {
-                    System.out.println("No tienes pociones antiquemaduras \n");
-                }
-
-                break;
-
-            default:
-                System.out.println("Eso no es una pocion, es una monster vacia \n");
-
-                break;
-
-        }
-
-    }
 
     /**
      * Método que causa daño al jugador en funcion de su vida si esta quemado
