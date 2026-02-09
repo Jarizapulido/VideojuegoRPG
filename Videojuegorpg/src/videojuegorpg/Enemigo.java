@@ -3,27 +3,22 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package videojuegorpg;
-
 import java.lang.Math;
 
 /**
  * Clase que gestiona las acciones y caracteristicas de los enemigos
- *
  * @version 1.0
- * @author Pablo Gordo González y Javier Ariza Pulido
+ * @author Pablo Gordo González y Javier Ariza Pulido 
  */
-public class Enemigo implements Barra_Stats {
+public class Enemigo implements HUD{
 
     private String nombre;
     private int PS, PSMax, armor, PA, vel, gold, nivel;
 
     /**
      * Constructor por parametros de la clase Enemigo
-     *
-     * @param nombre Introduce un valor para inicializar el atributo nombre de
-     * la clase Enemigo
-     * @param nivel Introduce un valor para inicializar el atributo nivel de la
-     * clase Enemigo
+     * @param nombre Introduce un valor para inicializar el atributo nombre de la clase Enemigo
+     * @param nivel Introduce un valor para inicializar el atributo nivel de la clase Enemigo
      */
     public Enemigo(String nombre, int nivel) {
         this.nombre = nombre;
@@ -32,7 +27,6 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Getter del atriubto nombre de la clase Enemigo
-     *
      * @return Devuelve el valor del atributo nombre de la clase Enemigo
      */
     public String getNombre() {
@@ -41,9 +35,7 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Setter del atributo nombre de la clase Enemigo
-     *
-     * @param nombre Introduce un valor para modificar el atributo nombre de la
-     * clase Enemigo
+     * @param nombre Introduce un valor para modificar el atributo nombre de la clase Enemigo
      */
     public void setNombre(String nombre) {
         this.nombre = nombre;
@@ -51,7 +43,6 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Getter del atributo PSMax de la clase Enemigo
-     *
      * @return Devuelve el valor del atributo de la clase Enemigo
      */
     public int getPSMax() {
@@ -60,9 +51,7 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Setter del atributo PSMax de la clase Enemigo
-     *
-     * @param PSMax Introduce un valor para modificar el atributo de la clase
-     * Enemigo
+     * @param PSMax Introduce un valor para modificar el atributo de la clase Enemigo
      */
     public void setPSMax(int PSMax) {
         this.PSMax = PSMax;
@@ -70,7 +59,6 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Getter del atributo nivel de la clase Enemigo
-     *
      * @return Devuelve el valor del atributo nivel de la clase Enemigo
      */
     public int getNivel() {
@@ -79,9 +67,7 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Setter del atributo nivel de la clase Enemigo
-     *
-     * @param nivel Introduce un valor para modificar el atributo nivel de la
-     * clase Enemigo
+     * @param nivel Introduce un valor para modificar el atributo nivel de la clase Enemigo
      */
     public void setNivel(int nivel) {
         this.nivel = nivel;
@@ -89,7 +75,6 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Getter del atributo PS de la clase Enemigo
-     *
      * @return Devuelve el valor del atributo PS de la clase Enemigo
      */
     public int getPS() {
@@ -98,9 +83,7 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Setter del atributo PS de la clase Enemigo
-     *
-     * @param PS Introduce un valor para modificar el atributo PS de la clase
-     * Enemigo
+     * @param PS Introduce un valor para modificar el atributo PS de la clase Enemigo
      */
     public void setPS(int PS) {
         this.PS = PS;
@@ -108,7 +91,6 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Getter del atributo armor de la clase Enemigo
-     *
      * @return Deveulve el valor del atributo armor de la clase Enemigo
      */
     public int getArmor() {
@@ -116,10 +98,8 @@ public class Enemigo implements Barra_Stats {
     }
 
     /**
-     * Método Setter del atributo armor de la clase Enemigo
-     *
-     * @param armor Introduce un valor para modificar el atributo armor de la
-     * clase Enemigo
+     * Método Setter del atributo armor de la clase Enemigo 
+     * @param armor Introduce un valor para modificar el atributo armor de la clase Enemigo
      */
     public void setArmor(int armor) {
         this.armor = armor;
@@ -127,7 +107,6 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Getter del atributo PA de la clase Enemigo
-     *
      * @return Devuelve el valor del atributo PA de la clase Enemigo
      */
     public int getPA() {
@@ -136,9 +115,7 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Setter del atributo PA de la clase Enemigo
-     *
-     * @param PA introduce un valor para modificar el atributo Pa de la clase
-     * Enemigo
+     * @param PA introduce un valor para modificar el atributo Pa de la clase Enemigo
      */
     public void setPA(int PA) {
         this.PA = PA;
@@ -146,7 +123,6 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Getter del atributo vel de la clase Enemigo
-     *
      * @return Devuelve el valor del atributo vel de la clase Enemigo
      */
     public int getVel() {
@@ -155,9 +131,7 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Setter del atributo vel de la clase Enemigo
-     *
-     * @param vel Introduce un valor para modificar el atributo vel de la clase
-     * Enemigo
+     * @param vel Introduce un valor para modificar el atributo vel de la clase Enemigo
      */
     public void setVel(int vel) {
         this.vel = vel;
@@ -165,7 +139,6 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Getter del atributo gold de la clase Enemigo
-     *
      * @return Deveuelve el valor del atributo gold de la clase Enemigo
      */
     public int getGold() {
@@ -174,30 +147,24 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método Setter del atributo gold de la clase Enemigo
-     *
-     * @param gold Introduce un valor para modificar el atributo gold de la
-     * clase Enemigo
+     * @param gold Introduce un valor para modificar el atributo gold de la clase Enemigo
      */
     public void setGold(int gold) {
         this.gold = gold;
     }
-
+    
     /**
-     * Método que calcula los espacios llenos y vacios dentro de una estadistica
-     * en funcion de su valor actual y el maximo
-     *
-     * @param actual Valor del atributo actual
-     * @param max Valor del atributo maximo
-     * @param longitud Valor de longitud de la barra de estadistica
-     * @return Devuelve un string con la barra actualizada
-     */
-    public String generarBarra(int actual, int max, int longitud) {
+    *  Método que calcula los espacios llenos y vacios dentro de una estadistica en funcion de su valor actual y el maximo
+    * @param actual  Valor del atributo actual 
+    * @param max Valor del atributo maximo
+    * @param longitud Valor de longitud de la barra de estadistica
+    * @return Devuelve un string con la barra actualizada 
+    */
+    private String generarBarra(int actual, int max, int longitud) {
         if (max <= 0) {
-            max = 1; // evitar división por cero
+            max = 1;  // evitar división por cero
         }
-
         int llenos = (int) ((double) actual / max * longitud);
-
         if (llenos < 0) {
             llenos = 0;
         }
@@ -205,24 +172,20 @@ public class Enemigo implements Barra_Stats {
             llenos = longitud;
         }
 
-        return "[" + generarBarraRecursiva(0, llenos, longitud) + "]";
-    }
-
-    public String generarBarraRecursiva(int i, int llenos, int longitud) {
-        if (i == longitud) {
-            return "";
+        String barra = "[";
+        for (int i = 0; i < longitud; i++) {
+            if (i < llenos) {
+                barra += "#";   // parte llena
+            } else {
+                barra += "-";   // parte vacía
+            }
         }
-
-        if (i < llenos) {
-            return "#" + generarBarraRecursiva(i + 1, llenos, longitud);
-        } else {
-            return "-" + generarBarraRecursiva(i + 1, llenos, longitud);
-        }
+        barra += "]";
+        return barra;
     }
 
     /**
      * Método toString de la clase Enemigo
-     *
      * @return Devuelve un resumen de las caracteristicas del enemigo
      */
     @Override
@@ -238,10 +201,8 @@ public class Enemigo implements Barra_Stats {
     }
 
     /**
-     * Método que calcula estadisticas del enemigo en funcion del nivel del
-     * jugador
-     *
-     * @param j1 Objeto de la clase Jugador para comparar su nivel
+     * Método que calcula estadisticas del enemigo en funcion del nivel del jugador
+     * @param j1 Objeto de la clase Jugador para comparar su nivel 
      */
     public void calcularEstadisticasEnemigo(Jugador j1) {
 
@@ -263,7 +224,6 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método que permite al Enemigo realizar un ataque básico
-     *
      * @param j1 Objeto de la clase Jugador para atacar
      */
     public void atacar(Jugador j1) {
@@ -286,9 +246,7 @@ public class Enemigo implements Barra_Stats {
 
     /**
      * Método que establece que cantidad de oro suelta el enemigo al morir
-     *
-     * @param j1 Objeto de la clase Jugador que va a obtener el oro soltado del
-     * enemigo
+     * @param j1 Objeto de la clase Jugador que va a obtener el oro soltado del enemigo 
      */
     public void dropGold(Jugador j1) {
 
@@ -296,6 +254,62 @@ public class Enemigo implements Barra_Stats {
         System.out.println(nombre + " ha soltado " + gold + " de oro");
         j1Gold += gold;
         j1.setGold(j1Gold);
+    }
+    
+    @Override
+    public void mostrarClases(){
+        if(PS>0){
+        System.out.println("                    _..\n"
+                + "                    .'   `\",\n"
+                + "                   ;        \\\n"
+                + "            .---._; ^,       ;\n"
+                + "         .-'      ;{ :  .-. ._;\n"
+                + "    .--\"\"          \\*'   o/ o/\n"
+                + "   /   ,  /         :    _`\";\n"
+                + "  ;     \\;          `.   `\"+'\n"
+                + "  |      }    /    _.'T\"--\"\\\n"
+                + "  :     /   .'.--\"\"-,_ \\    ;\n"
+                + "   \\   /   /_         `,\\   ;\n"
+                + "    : /   /  `-.,_      \\`.  :\n"
+                + "    |;   {     .' `-     ; `, \\\n"
+                + "    : \\  `;   {  `-,__..-'   \\ `}+=,\n"
+                + "     : \\  ;    `.   `,        `-,\\\"\n"
+                + "     ! |\\ `;     \\}?\\|}\n"
+                + "  .-'  | \\ ;\n"
+                + ".'}/ i.'  \\ `,        fsc                   \n"
+                + "``''-'    /   \\\n"
+                + "         /J|/{/\n"
+                + "           `'");
+        }
+        else{
+            System.out.println("                                                        ,--.\n"
+                + "                                                       {    }\n"
+                + "                                                       K,   }\n"
+                + "                                                      /  ~Y`\n"
+                + "                                                 ,   /   /\n"
+                + "                                                {_'-K.__/\n"
+                + "                                                  `/-.__L._\n"
+                + "                                                  /  ' /`\\_}\n"
+                + "                                                 /  ' /\n"
+                + "                                         ____   /  ' /\n"
+                + "                                  ,-'~~~~    ~~/  ' /_\n"
+                + "                                ,'             ``~~~  ',\n"
+                + "                               (                        Y\n"
+                + "                              {                         I\n"
+                + "                             {      -                    `,\n"
+                + "                             |       ',                   )\n"
+                + "                             |        |   ,..__      __. Y\n"
+                + "                             |    .,_./  Y ' / ^Y   J   )|\n"
+                + "                             \\           |' /   |   |   ||\n"
+                + "                              \\          L_/    . _ (_,.'(\n"
+                + "                               \\,   ,      ^^\"\"' / |      )\n"
+                + "                                 \\_  \\          /,L]     /\n"
+                + "                                   '-_~-,       ` `   ./`\n"
+                + "                                      `'{_            )\n"
+                + "                                          ^^\\..___,.--`     ");
+        }
+
+        
     }
 
 }

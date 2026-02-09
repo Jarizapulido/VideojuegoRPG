@@ -6,11 +6,10 @@ package videojuegorpg;
 
 /**
  * Clase que define y gestiona las acciones del Jefe Final y sus características
- *
  * @version 1.0
  * @author Pablo Gordo González y Javier Ariza Pulido
  */
-public class JefeFinal implements Barra_Stats {
+public class JefeFinal implements HUD{
 
     private String nombre;
     private int PS, PSMax, PA, vel, armor, nivel;
@@ -29,7 +28,6 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Métofo Getter del atributo PSMax de la clase JefeFinal
-     *
      * @return Devuelve el valor de PSMax de la clase JefeFinal
      */
     public int getPSMax() {
@@ -38,9 +36,7 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Método Setter del atributo PSMax de la clase JefeFinal
-     *
-     * @param PSMax Introduce un valor para modificar el atributo PSMax de la
-     * clase JefeFinal
+     * @param PSMax Introduce un valor para modificar el atributo PSMax de la clase JefeFinal
      */
     public void setPSMax(int PSMax) {
         this.PSMax = PSMax;
@@ -48,8 +44,7 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Método Getter del atributo nivel de la clase JefeFinal
-     *
-     * @return Devuelve el valor del atributo
+     * @return Devuelve el valor del atributo 
      */
     public int getNivel() {
         return nivel;
@@ -57,9 +52,7 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Método Setter del atributo nivel de la clase JefeFinal
-     *
-     * @param nivel Introduce un valor para modificar el atributo nivel de la
-     * clase JefeFinal
+     * @param nivel Introduce un valor para modificar el atributo nivel de la clase JefeFinal
      */
     public void setNivel(int nivel) {
         this.nivel = nivel;
@@ -67,7 +60,6 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Método Getter del atributo nombre de la clase JefeFinal
-     *
      * @return Devuelve el valor del atributo nombre de la clase JefeFinal
      */
     public String getNombre() {
@@ -76,9 +68,7 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Método Setter del atributo nombre de la clase JefeFinal
-     *
-     * @param nombre Introduce un valor para modificar el atributo nombre de la
-     * clase JefeFinal
+     * @param nombre Introduce un valor para modificar el atributo nombre de la clase JefeFinal
      */
     public void setNombre(String nombre) {
         this.nombre = nombre;
@@ -86,7 +76,6 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Método Getter del atributo PS de la clase JefeFinal
-     *
      * @return Devuelve el valor del atributo PS de la clase JefeFinal
      */
     public int getPS() {
@@ -95,9 +84,7 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Método Setter del atributo PS de la clase JefeFinal
-     *
-     * @param PS Introduce un valor para modificar el atributo PS de la clase
-     * JefeFinal
+     * @param PS Introduce un valor para modificar el atributo PS de la clase JefeFinal
      */
     public void setPS(int PS) {
         this.PS = PS;
@@ -105,7 +92,6 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Método Getter del atributo PA de la clase JefeFinal
-     *
      * @return Devuelve el valor del atributo PA de la clase JefeFinal
      */
     public int getPA() {
@@ -114,9 +100,7 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Método Setter del atributo PA de la clase JefeFinal
-     *
-     * @param PA Introduce un valor para modificar el atributo PA de la clase
-     * JefeFinal
+     * @param PA Introduce un valor para modificar el atributo PA de la clase JefeFinal
      */
     public void setPA(int PA) {
         this.PA = PA;
@@ -124,7 +108,6 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Método Getter del atributo vel de la clase JefeFinal
-     *
      * @return Devuelve el valor del atriubuto vel de la clase JefeFinal
      */
     public int getVel() {
@@ -133,9 +116,7 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Método Setter del atributo vel de la clase JefeFinal
-     *
-     * @param vel Introduce un valor para modificar el atributo vel de la clase
-     * JefeFinal
+     * @param vel Introduce un valor para modificar el atributo vel de la clase JefeFinal
      */
     public void setVel(int vel) {
         this.vel = vel;
@@ -143,7 +124,6 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Método Getter del atributo armor de la clase JefeFinal
-     *
      * @return Devuelve el valor del atributo armor de la clase JefeFinal
      */
     public int getArmor() {
@@ -152,30 +132,24 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Método Setter del atributo armor de la clase JefeFinal
-     *
-     * @param armor Introduce un valor para modificar el atributo armor de la
-     * clase JefeFinal
+     * @param armor Introduce un valor para modificar el atributo armor de la clase JefeFinal
      */
     public void setArmor(int armor) {
         this.armor = armor;
     }
 
     /**
-     * Método que calcula los espacios llenos y vacios dentro de una estadistica
-     * en funcion de su valor actual y el maximo
-     *
-     * @param actual Valor del atributo actual
-     * @param max Valor del atributo maximo
-     * @param longitud Valor de longitud de la barra de estadistica
-     * @return Devuelve un string con la barra actualizada
-     */
-    public String generarBarra(int actual, int max, int longitud) {
+    *  Método que calcula los espacios llenos y vacios dentro de una estadistica en funcion de su valor actual y el maximo
+    * @param actual  Valor del atributo actual 
+    * @param max Valor del atributo maximo
+    * @param longitud Valor de longitud de la barra de estadistica
+    * @return Devuelve un string con la barra actualizada 
+    */
+    private String generarBarra(int actual, int max, int longitud) {
         if (max <= 0) {
-            max = 1; // evitar división por cero
+            max = 1;  // evitar división por cero
         }
-
         int llenos = (int) ((double) actual / max * longitud);
-
         if (llenos < 0) {
             llenos = 0;
         }
@@ -183,26 +157,21 @@ public class JefeFinal implements Barra_Stats {
             llenos = longitud;
         }
 
-        return "[" + generarBarraRecursiva(0, llenos, longitud) + "]";
-    }
-
-    public String generarBarraRecursiva(int i, int llenos, int longitud) {
-        if (i == longitud) {
-            return "";
+        String barra = "||";
+        for (int i = 0; i < longitud; i++) {
+            if (i < llenos) {
+                barra += "=";   // parte llena
+            } else {
+                barra += "-";   // parte vacía
+            }
         }
-
-        if (i < llenos) {
-            return "#" + generarBarraRecursiva(i + 1, llenos, longitud);
-        } else {
-            return "-" + generarBarraRecursiva(i + 1, llenos, longitud);
-        }
+        barra += "||";
+        return barra;
     }
 
     /**
      * Método toString de la clase JefeFinal
-     *
-     * @return Devuelve un resumen de las estadisticas del objeto de la clase
-     * JefeFinal
+     * @return Devuelve un resumen de las estadisticas del objeto de la clase JefeFinal
      */
     @Override
     public String toString() {
@@ -217,22 +186,19 @@ public class JefeFinal implements Barra_Stats {
 
     /**
      * Método que establece el daño aleatorio que va a aplicar el JefeFinal
-     *
-     * @return Devuelve un valor aleatorio para que el JefeFinal elija una
-     * opcion de ataque
+     * @return Devuelve un valor aleatorio para que el JefeFinal elija una opcion de ataque
      */
     public int Atacar() {
 
         int PARandom = (int) (Math.random() * 10) + 20;
         PA = PARandom;
 
-        return (int) (Math.random() * 3) + 1; // Esto elegira que ataque va a hacer el jefe   
-
+       return (int) (Math.random() * 3)+1; // Esto elegira que ataque va a hacer el jefe   
+       
     }
 
     /**
-     * Método que permite al JefeFinal atacar
-     *
+     * Método que permite al JefeFinal atacar 
      * @param opcion Introduce una opcion aleatoria para que elija un ataque
      * @param j1 Introduce un jugador al cual atacar
      */
@@ -256,8 +222,8 @@ public class JefeFinal implements Barra_Stats {
                 j1PS -= PA - 5;
                 j1.setPS(j1PS);
 
-                int quemadoRandom = (int) (Math.random() * 2) + 1;
-                System.out.println(quemadoRandom);
+                int quemadoRandom = (int) (Math.random() * 2)+1;
+                 System.out.println(quemadoRandom);
                 if (quemadoRandom == 2) {
                     j1Quemado = true;
                     j1.setQuemado(j1Quemado);
@@ -281,14 +247,38 @@ public class JefeFinal implements Barra_Stats {
 
                 j1PS -= PA % 10;
                 j1.setPS(j1PS);
-                int confusoRandom = (int) (Math.random() * 2) + 1;
+                int confusoRandom = (int) (Math.random() * 2)+1;
                 if (confusoRandom == 2) {
-                    j1.setTurno(false);
+                      j1.setTurno(false);
                 }
 
                 break;
         }
 
+    }
+    
+    @Override
+    public void mostrarClases(){
+        System.out.println("                                                                    ,-.\n"
+                + "                                               ___,---.__          /'|`\\          __,---,___\n"
+                + "                                            ,-'    \\`    `-.____,-'  |  `-.____,-'    //    `-.\n"
+                + "                                          ,'        |           ~'\\     /`~           |        `.\n"
+                + "                                         /      ___//              `. ,'          ,  , \\___      \\\n"
+                + "                                        |    ,-'   `-.__   _         |        ,    __,-'   `-.    |\n"
+                + "                                        |   /          /\\_  `   .    |    ,      _/\\          \\   |\n"
+                + "                                        \\  |           \\ \\`-.___ \\   |   / ___,-'/ /           |  /\n"
+                + "                                         \\  \\           | `._   `\\\\  |  //'   _,' |           /  /\n"
+                + "                                          `-.\\         /'  _ `---'' , . ``---' _  `\\         /,-'\n"
+                + "                                             ``       /     \\    ,='/ \\`=.    /     \\       ''\n"
+                + "                                                     |__   /|\\_,--.,-.--,--._/|\\   __|\n"
+                + "                                                     /  `./  \\\\`\\ |  |  | /,//' \\,'  \\\n"
+                + "                                                    /   /     ||--+--|--+-/-|     \\   \\\n"
+                + "                                                   |   |     /'\\_\\_\\ | /_/_/`\\     |   |\n"
+                + "                                                    \\   \\__, \\_     `~'     _/ .__/   /\n"
+                + "                                                     `-._,-'   `-._______,-'   `-._,-'\n");
+
+        System.out.println();
+        
     }
 
 }
