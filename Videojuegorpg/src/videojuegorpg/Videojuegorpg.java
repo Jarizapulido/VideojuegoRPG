@@ -33,6 +33,8 @@ public class Videojuegorpg {
         boolean escapar = false;
         int contadorCombates = 1;
         Jugador j1= null;
+        Inventario i1= null;
+        
 
         String[] nombresE = {"Yasi", "Guille", "Cham", "Javi", "Pablo", "Katherine", "Tomas", "Fernando"}; //Este array me guarda los nombre de los enemigos
 
@@ -138,6 +140,7 @@ public class Videojuegorpg {
         } while (numeroClase < 0 || numeroClase > 4);
 
          j1 = new Jugador(nombreJ, nombreClase[numeroClase]);
+         i1 = new Inventario();
         j1.iniciarClase();
         }
         
@@ -145,6 +148,7 @@ public class Videojuegorpg {
             try {
                 ObjectInputStream cargar = new ObjectInputStream(new FileInputStream("partidaguardada.dat"));
                 j1 = (Jugador) cargar.readObject();
+                i1 = (Inventario) cargar.readObject();
             } catch (IOException e) {
                 System.err.println("Error al cargar la partida" + e.toString());
             }
@@ -206,6 +210,7 @@ public class Videojuegorpg {
             try {
                 ObjectOutputStream guardar = new ObjectOutputStream(new FileOutputStream("partidaguardada.dat"));
                 guardar.writeObject(j1);
+                guardar.writeObject(i1);
             } catch (IOException e) {
 
                 System.err.println("Error al guardar" + e.toString());
@@ -277,7 +282,7 @@ public class Videojuegorpg {
                                         break;
                                     case 3:
                                         musica1.reproducirEfecto("Sonidos/Pocion.wav");
-                                        j1.usarObjeto();
+                                        i1.usarObjeto(j1);
                                         Thread.sleep(2000);
                                         break;
                                     case 4:
@@ -352,7 +357,7 @@ public class Videojuegorpg {
                                         break;
                                     case 3:
                                         musica1.reproducirEfecto("Sonidos/Pocion.wav");
-                                        j1.usarObjeto();
+                                        i1.usarObjeto(j1);
                                         Thread.sleep(2000);
                                         break;
                                     case 4:
@@ -412,7 +417,7 @@ public class Videojuegorpg {
                                             break;
                                         case 3:
                                             musica1.reproducirEfecto("Sonidos/Pocion.wav");
-                                            j1.usarObjeto();
+                                            i1.usarObjeto(j1);
                                             Thread.sleep(2000);
                                             break;
                                         case 4:
@@ -487,7 +492,7 @@ public class Videojuegorpg {
                                             break;
                                         case 3:
                                             musica1.reproducirEfecto("Sonidos/Pocion.wav");
-                                            j1.usarObjeto();
+                                            i1.usarObjeto(j1);
                                             Thread.sleep(2000);
                                             break;
                                         case 4:
@@ -578,7 +583,7 @@ public class Videojuegorpg {
                     do {
                         System.out.println("Oro actual: " + j1.getGold());
                         compra = teclado.nextInt();
-                        j1.comprar(compra);
+                        i1.comprar(compra, j1);
                         musica1.reproducirEfecto("Sonidos/Comprar.wav");
                     } while (compra != 0);
                     musica1.reproducirEfecto("Sonidos/Gracias_yasi.wav");
@@ -589,7 +594,10 @@ public class Videojuegorpg {
                     break;
                 case 4:
                     musica1.reproducirEfecto("Sonidos/Pocion.wav");
-                    j1.usarObjeto();
+                    i1.mostrarInventario();
+                    teclado.nextLine();
+                    System.out.println("Quieres usar un objeto? Escribe su nombre");
+                    i1.usarObjeto(j1);
                     break;
                 case 5: // Aqui se repite lo mismo que con el enemigo pero no puedes enfrentarte al jefe hasta alcanzar cierto nivel
 
@@ -653,7 +661,7 @@ public class Videojuegorpg {
                                             Thread.sleep(2000);
                                             break;
                                         case 3:
-                                            j1.usarObjeto();
+                                            i1.usarObjeto(j1);
                                             musica1.reproducirEfecto("Sonidos/Pocion.wav");
                                             Thread.sleep(2000);
                                             break;
@@ -757,7 +765,7 @@ public class Videojuegorpg {
                                             Thread.sleep(2000);
                                             break;
                                         case 3:
-                                            j1.usarObjeto();
+                                            i1.usarObjeto(j1);
                                             musica1.reproducirEfecto("Sonidos/Pocion.wav");
                                             Thread.sleep(2000);
                                             break;
@@ -815,7 +823,7 @@ public class Videojuegorpg {
                                                 Thread.sleep(2000);
                                                 break;
                                             case 3:
-                                                j1.usarObjeto();
+                                                i1.usarObjeto(j1);
                                                 musica1.reproducirEfecto("Sonidos/Pocion.wav");
                                                 Thread.sleep(2000);
                                                 break;
@@ -919,7 +927,7 @@ public class Videojuegorpg {
                                                 Thread.sleep(2000);
                                                 break;
                                             case 3:
-                                                j1.usarObjeto();
+                                                i1.usarObjeto(j1);
                                                 musica1.reproducirEfecto("Sonidos/Pocion.wav");
                                                 Thread.sleep(2000);
                                                 break;

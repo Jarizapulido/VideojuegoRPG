@@ -4,6 +4,7 @@
  */
 package videojuegorpg;
 
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 import static videojuegorpg.Jugador.teclado;
@@ -12,11 +13,12 @@ import static videojuegorpg.Jugador.teclado;
  *
  * @author Alumno
  */
-public class Inventario {
+public class Inventario implements Serializable {
 
     private HashMap<String, Integer> objetosAtaque = new HashMap<>();
     private HashMap<String, Integer> objetosSalud = new HashMap<>();
     private HashMap<String, Integer> cantidadObjetos = new HashMap<>();
+    private static final long serialVersionUID = 1L;
 
     public Inventario() {
     }
@@ -71,10 +73,20 @@ public class Inventario {
                 + "  |  (  )  |               ( VV )                    ( MM )                       ( FF )\n"
                 + "   \\______/                (____)                    (____)                       (____)\n"
         );
-        
+
+        for (Map.Entry<String, Integer> entry : cantidadObjetos.entrySet()) {
+            if (objetosAtaque.containsKey(entry.getKey())) {
+                System.out.println("nombre: " + entry.getKey() + ", cantidad: " + entry.getValue() + " bonus stats: " + objetosAtaque.get(entry.getKey()));
+
+            } else {
+                System.out.println("nombre: " + entry.getKey() + ", cantidad: " + entry.getValue() + " bonus stats: " + objetosSalud.get(entry.getKey()));
+            }
+
+        }
+
     }
 
-    public void usarObjeto(Jugador j1, String nombre) {
+    public void usarObjeto(Jugador j1) {
         enum Objetos {
             VIDA,
             MANA,
@@ -98,9 +110,9 @@ public class Inventario {
 
         switch (p) {
             case VIDA:
-                if (objetosSalud.containsKey("vida")) {
-                    int cantidad = objetosSalud.get("vida");
-                    if (cantidad > 0) {
+                if (cantidadObjetos.containsKey("vida")) {
+                    int cantidadVida = cantidadObjetos.get("vida");
+                    if (cantidadVida > 0) {
                         System.out.println("Te has bebido una poción de vida \n");
                         int nuevaPS = j1.getPS() + 10;
                         if (nuevaPS > j1.getPSMax()) {
@@ -108,8 +120,10 @@ public class Inventario {
                         } else {
                             j1.setPS(nuevaPS);
                         }
-                        objetosSalud.put("vida", cantidad - 1);
+                        cantidadVida--;
                     } else {
+                        objetosSalud.remove("vida");
+                        cantidadObjetos.remove("vida");
                         System.out.println("No tienes pociones de vida \n");
                     }
                 } else {
@@ -118,9 +132,9 @@ public class Inventario {
                 break;
 
             case MANA:
-                if (objetosSalud.containsKey("mana")) {
-                    int cantidad = objetosSalud.get("mana");
-                    if (cantidad > 0) {
+                if (cantidadObjetos.containsKey("mana")) {
+                    int cantidadMana = cantidadObjetos.get("mana");
+                    if (cantidadMana > 0) {
                         System.out.println("Te has bebido una poción de mana \n");
                         int nuevoPM = j1.getPM() + 15;
                         if (nuevoPM > j1.getPMMax()) {
@@ -128,8 +142,10 @@ public class Inventario {
                         } else {
                             j1.setPM(nuevoPM);
                         }
-                        objetosSalud.put("mana", cantidad - 1);
+                        cantidadMana--;
                     } else {
+                        objetosSalud.remove("mana");
+                        cantidadObjetos.remove("mana");
                         System.out.println("No tienes pociones de mana \n");
                     }
                 } else {
@@ -138,13 +154,15 @@ public class Inventario {
                 break;
 
             case FUEGO:
-                if (objetosSalud.containsKey("fuego")) {
-                    int cantidad = objetosSalud.get("fuego");
-                    if (cantidad > 0) {
+                if (cantidadObjetos.containsKey("fuego")) {
+                    int cantidadFuego = cantidadObjetos.get("fuego");
+                    if (cantidadFuego > 0) {
                         System.out.println("Te has usado una poción antiquemaduras \n");
                         j1.setQuemado(false);
-                        objetosSalud.put("fuego", cantidad - 1);
+                        cantidadFuego--;
                     } else {
+                        objetosSalud.remove("fuego");
+                        cantidadObjetos.remove("fuego");
                         System.out.println("No tienes pociones antiquemaduras \n");
                     }
                 } else {
@@ -155,12 +173,16 @@ public class Inventario {
             case ESPADA:
                 if (cantidadObjetos.containsKey("espada")) {
                     int cantidadEspadas = cantidadObjetos.get("espada");
-                    int dañoActual = 0;
-                    if (objetosAtaque.containsKey("espada")) {
-                        dañoActual = objetosAtaque.get("espada");
+                    if (cantidadEspadas > 0) {
+                        j1.setPA(j1.getPA() + 1);
+                        System.out.println("Has equipado una espada. Daño aumentado en 1");
+                        cantidadEspadas--;
+                    } else {
+                        objetosAtaque.remove("espada");
+                        cantidadObjetos.remove("espada");
+                        System.out.println("No tienes espadas para equipar \n");
+
                     }
-                    objetosAtaque.put("espada", dañoActual + cantidadEspadas);
-                    System.out.println("Has equipado una espada. Daño aumentado en " + cantidadEspadas);
                 } else {
                     System.out.println("No tienes espadas para equipar \n");
                 }
@@ -169,9 +191,16 @@ public class Inventario {
             case COLLAR:
                 if (cantidadObjetos.containsKey("collar")) {
                     int cantidadCollares = cantidadObjetos.get("collar");
-                    int psMaxActual = j1.getPSMax();
-                    j1.setPSMax(psMaxActual + cantidadCollares);
-                    System.out.println("Has equipado un collar. Vida máxima aumentada en " + cantidadCollares);
+                    if (cantidadCollares > 0) {
+                        int psMaxActual = j1.getPSMax();
+                        j1.setPSMax(psMaxActual + cantidadCollares);
+                        System.out.println("Has equipado un collar. Vida máxima aumentada en " + cantidadCollares);
+                        cantidadCollares--;
+                    } else {
+                        objetosAtaque.remove("collar");
+                        cantidadObjetos.remove("collar");
+                        System.out.println("No tienes collares para equipar \n");
+                    }
                 } else {
                     System.out.println("No tienes collares para equipar \n");
                 }
@@ -180,9 +209,18 @@ public class Inventario {
             case ARMADURA:
                 if (cantidadObjetos.containsKey("armadura")) {
                     int cantidadArmaduras = cantidadObjetos.get("armadura");
-                    int armorActual = j1.getArmor();
-                    j1.setArmor(armorActual + cantidadArmaduras);
-                    System.out.println("Has equipado una armadura. Armor aumentada en " + cantidadArmaduras);
+                    if (cantidadArmaduras > 0) {
+                        int armorActual = j1.getArmor();
+                        j1.setArmor(armorActual + cantidadArmaduras);
+                        System.out.println("Has equipado una armadura. Armor aumentada en " + cantidadArmaduras);
+                        cantidadArmaduras--;
+
+                    } else {
+                        objetosAtaque.remove("armadura");
+                        cantidadObjetos.remove("armadura");
+                        System.out.println("No tienes armaduras para equipar \n");
+                    }
+
                 } else {
                     System.out.println("No tienes armaduras para equipar \n");
                 }
@@ -191,9 +229,16 @@ public class Inventario {
             case BOTAS:
                 if (cantidadObjetos.containsKey("botas")) {
                     int cantidadBotas = cantidadObjetos.get("botas");
-                    int velocidadActual = j1.getVel();
-                    j1.setVel(velocidadActual + cantidadBotas);
-                    System.out.println("Has equipado botas. Velocidad aumentada en " + cantidadBotas);
+                    if (cantidadBotas > 0) {
+                        int velocidadActual = j1.getVel();
+                        j1.setVel(velocidadActual + cantidadBotas);
+                        System.out.println("Has equipado botas. Velocidad aumentada en " + cantidadBotas);
+                        cantidadBotas--;
+                    } else {
+                        objetosAtaque.remove("botas");
+                        cantidadObjetos.remove("botas");
+                        System.out.println("No tienes botas para equipar \n");
+                    }
                 } else {
                     System.out.println("No tienes botas para equipar \n");
                 }
@@ -202,9 +247,17 @@ public class Inventario {
             case ANILLO:
                 if (cantidadObjetos.containsKey("anillo")) {
                     int cantidadAnillos = cantidadObjetos.get("anillo");
-                    int pmMaxActual = j1.getPMMax();
-                    j1.setPMMax(pmMaxActual + cantidadAnillos);
-                    System.out.println("Has equipado un anillo. Mana máxima aumentada en " + cantidadAnillos);
+                    if (cantidadAnillos > 0) {
+                        int pmMaxActual = j1.getPMMax();
+                        j1.setPMMax(pmMaxActual + cantidadAnillos);
+                        System.out.println("Has equipado un anillo. Mana máxima aumentada en " + cantidadAnillos);
+                        cantidadAnillos--;
+                    } else {
+                        objetosAtaque.remove("anillo");
+                        cantidadObjetos.remove("anillo");
+                        System.out.println("No tienes anillos para equipar \n");
+                    }
+
                 } else {
                     System.out.println("No tienes anillos para equipar \n");
                 }
@@ -215,183 +268,178 @@ public class Inventario {
                 break;
         }
     }
-    
+
     /**
- * Método que permite que el jugador compre objetos y los almacene en su inventario
- *
- * @param opcion Introduce la opción asociada con la tienda para elegir un objeto
- */
-public void comprar(int opcion, Jugador j1) {
-    switch (opcion) {
-        case 1: // ESPADA
-            if (j1.getGold() >= (5 + j1.getNivel())) {
-                j1.setGold(j1.getGold() - (5 + j1.getNivel()));
+     * Método que permite que el jugador compre objetos y los almacene en su
+     * inventario
+     *
+     * @param opcion Introduce la opción asociada con la tienda para elegir un
+     * objeto
+     */
+    public void comprar(int opcion, Jugador j1) {
+        switch (opcion) {
+            case 1: // ESPADA
+                if (j1.getGold() >= (5 + j1.getNivel())) {
+                    j1.setGold(j1.getGold() - (5 + j1.getNivel()));
 
-                int cantidadEspadas = 0;
-                if (cantidadObjetos.containsKey("espada")) {
-                    cantidadEspadas = cantidadObjetos.get("espada");
+                    int cantidadEspadas = 0;
+                    if (cantidadObjetos.containsKey("espada")) {
+                        cantidadEspadas = cantidadObjetos.get("espada");
+                    }
+                    cantidadEspadas++;
+                    cantidadObjetos.put("espada", cantidadEspadas);
+
+                    int dañoActual = 0;
+                    if (objetosAtaque.containsKey("espada")) {
+                        dañoActual = objetosAtaque.get("espada");
+                    }
+                    objetosAtaque.put("espada", dañoActual + cantidadEspadas);
+
+                    System.out.println("Compraste una espada (Gold: " + j1.getGold() + ")");
+                } else {
+                    System.out.println("Te faltan monedas \n");
                 }
-                cantidadEspadas++;
-                cantidadObjetos.put("espada", cantidadEspadas);
+                break;
 
-                int dañoActual = 0;
-                if (objetosAtaque.containsKey("espada")) {
-                    dañoActual = objetosAtaque.get("espada");
+            case 2: // COLLAR
+                if (j1.getGold() >= (7 + j1.getNivel())) {
+                    j1.setGold(j1.getGold() - (7 + j1.getNivel()));
+
+                    int cantidadCollar = 0;
+                    if (cantidadObjetos.containsKey("collar")) {
+                        cantidadCollar = cantidadObjetos.get("collar");
+                    }
+                    cantidadCollar++;
+                    cantidadObjetos.put("collar", cantidadCollar);
+
+                    int psMaxActual = j1.getPSMax();
+                    j1.setPSMax(psMaxActual + 3 + cantidadCollar);
+
+                    System.out.println("Compraste un colgante con forma de corazón (Gold: " + j1.getGold() + ")");
+                } else {
+                    System.out.println("Te faltan monedas \n");
                 }
-                objetosAtaque.put("espada", dañoActual + cantidadEspadas);
+                break;
 
-                System.out.println("Compraste una espada (Gold: " + j1.getGold() + ")");
-                System.out.println("ATK aumentado en " + cantidadEspadas + "\n");
-            } else {
-                System.out.println("Te faltan monedas \n");
-            }
-            break;
+            case 3: // ARMADURA
+                if (j1.getGold() >= (10 + j1.getNivel())) {
+                    j1.setGold(j1.getGold() - (10 + j1.getNivel()));
 
-        case 2: // COLLAR
-            if (j1.getGold() >= (7 + j1.getNivel())) {
-                j1.setGold(j1.getGold() - (7 + j1.getNivel()));
+                    int cantidadArmadura = 0;
+                    if (cantidadObjetos.containsKey("armadura")) {
+                        cantidadArmadura = cantidadObjetos.get("armadura");
+                    }
+                    cantidadArmadura++;
+                    cantidadObjetos.put("armadura", cantidadArmadura);
 
-                int cantidadCollar = 0;
-                if (cantidadObjetos.containsKey("collar")) {
-                    cantidadCollar = cantidadObjetos.get("collar");
+                    int armorActual = j1.getArmor();
+                    j1.setArmor(armorActual + cantidadArmadura);
+
+                    System.out.println("Compraste una armadura (Gold: " + j1.getGold() + ")");
+                } else {
+                    System.out.println("Te faltan monedas \n");
                 }
-                cantidadCollar++;
-                cantidadObjetos.put("collar", cantidadCollar);
+                break;
 
-                int psMaxActual = j1.getPSMax();
-                j1.setPSMax(psMaxActual + 3 + cantidadCollar);
+            case 4: // BOTAS
+                if (j1.getGold() >= (6 + j1.getNivel())) {
+                    j1.setGold(j1.getGold() - (6 + j1.getNivel()));
 
-                System.out.println("Compraste un colgante con forma de corazón (Gold: " + j1.getGold() + ")");
-                System.out.println("PSMax aumentado en " + (3 + cantidadCollar) + "\n");
-            } else {
-                System.out.println("Te faltan monedas \n");
-            }
-            break;
+                    int cantidadBotas = 0;
+                    if (cantidadObjetos.containsKey("botas")) {
+                        cantidadBotas = cantidadObjetos.get("botas");
+                    }
+                    cantidadBotas++;
+                    cantidadObjetos.put("botas", cantidadBotas);
 
-        case 3: // ARMADURA
-            if (j1.getGold() >= (10 + j1.getNivel())) {
-                j1.setGold(j1.getGold() - (10 + j1.getNivel()));
+                    int velActual = j1.getVel();
+                    j1.setVel(velActual + 2 + cantidadBotas);
 
-                int cantidadArmadura = 0;
-                if (cantidadObjetos.containsKey("armadura")) {
-                    cantidadArmadura = cantidadObjetos.get("armadura");
+                    System.out.println("Compraste unas botas (Gold: " + j1.getGold() + ")");
+                } else {
+                    System.out.println("Te faltan monedas \n");
                 }
-                cantidadArmadura++;
-                cantidadObjetos.put("armadura", cantidadArmadura);
+                break;
 
-                int armorActual = j1.getArmor();
-                j1.setArmor(armorActual + cantidadArmadura);
+            case 5: // ANILLO
+                if (j1.getGold() >= (10 + j1.getNivel())) {
+                    j1.setGold(j1.getGold() - (10 + j1.getNivel()));
 
-                System.out.println("Compraste una armadura (Gold: " + j1.getGold() + ")");
-                System.out.println("Armor aumentada en " + cantidadArmadura + "\n");
-            } else {
-                System.out.println("Te faltan monedas \n");
-            }
-            break;
+                    int cantidadAnillo = 0;
+                    if (cantidadObjetos.containsKey("anillo")) {
+                        cantidadAnillo = cantidadObjetos.get("anillo");
+                    }
+                    cantidadAnillo++;
+                    cantidadObjetos.put("anillo", cantidadAnillo);
 
-        case 4: // BOTAS
-            if (j1.getGold() >= (6 + j1.getNivel())) {
-                j1.setGold(j1.getGold() - (6 + j1.getNivel()));
+                    int pmMaxActual = j1.getPMMax();
+                    j1.setPMMax(pmMaxActual + 5 + cantidadAnillo);
 
-                int cantidadBotas = 0;
-                if (cantidadObjetos.containsKey("botas")) {
-                    cantidadBotas = cantidadObjetos.get("botas");
+                    System.out.println("Compraste un anillo mágico (Gold: " + j1.getGold() + ")");
+                } else {
+                    System.out.println("Te faltan monedas \n");
                 }
-                cantidadBotas++;
-                cantidadObjetos.put("botas", cantidadBotas);
+                break;
 
-                int velActual = j1.getVel();
-                j1.setVel(velActual + 2 + cantidadBotas);
+            case 6: // POCION VIDA
+                if (j1.getGold() >= (8 + j1.getNivel())) {
+                    j1.setGold(j1.getGold() - (8 + j1.getNivel()));
 
-                System.out.println("Compraste unas botas (Gold: " + j1.getGold() + ")");
-                System.out.println("Velocidad aumentada en " + (2 + cantidadBotas) + "\n");
-            } else {
-                System.out.println("Te faltan monedas \n");
-            }
-            break;
+                    int cantidadVida = 0;
+                    if (objetosSalud.containsKey("vida")) {
+                        cantidadVida = objetosSalud.get("vida");
+                    }
+                    cantidadVida++;
+                    objetosSalud.put("vida", cantidadVida);
 
-        case 5: // ANILLO
-            if (j1.getGold() >= (10 + j1.getNivel())) {
-                j1.setGold(j1.getGold() - (10 + j1.getNivel()));
-
-                int cantidadAnillo = 0;
-                if (cantidadObjetos.containsKey("anillo")) {
-                    cantidadAnillo = cantidadObjetos.get("anillo");
+                    System.out.println("Compraste una poción de vida (Gold: " + j1.getGold() + ")");
+                } else {
+                    System.out.println("Te faltan monedas \n");
                 }
-                cantidadAnillo++;
-                cantidadObjetos.put("anillo", cantidadAnillo);
+                break;
 
-                int pmMaxActual = j1.getPMMax();
-                j1.setPMMax(pmMaxActual + 5 + cantidadAnillo);
+            case 7: // POCION MANA
+                if (j1.getGold() >= (12 + j1.getNivel())) {
+                    j1.setGold(j1.getGold() - (12 + j1.getNivel()));
 
-                System.out.println("Compraste un anillo mágico (Gold: " + j1.getGold() + ")");
-                System.out.println("PMMax aumentada en " + (5 + cantidadAnillo) + "\n");
-            } else {
-                System.out.println("Te faltan monedas \n");
-            }
-            break;
+                    int cantidadMana = 0;
+                    if (objetosSalud.containsKey("mana")) {
+                        cantidadMana = objetosSalud.get("mana");
+                    }
+                    cantidadMana++;
+                    objetosSalud.put("mana", cantidadMana);
 
-        case 6: // POCION VIDA
-            if (j1.getGold() >= (8 + j1.getNivel())) {
-                j1.setGold(j1.getGold() - (8 + j1.getNivel()));
-
-                int cantidadVida = 0;
-                if (objetosSalud.containsKey("vida")) {
-                    cantidadVida = objetosSalud.get("vida");
+                    System.out.println("Compraste una poción de mana (Gold: " + j1.getGold() + ")");
+                } else {
+                    System.out.println("Te faltan monedas \n");
                 }
-                cantidadVida++;
-                objetosSalud.put("vida", cantidadVida);
+                break;
 
-                System.out.println("Compraste una poción de vida (Gold: " + j1.getGold() + ")");
-            } else {
-                System.out.println("Te faltan monedas \n");
-            }
-            break;
+            case 8: // POCION RESISTENCIA FUEGO
+                if (j1.getGold() >= (15 + j1.getNivel())) {
+                    j1.setGold(j1.getGold() - (15 + j1.getNivel()));
 
-        case 7: // POCION MANA
-            if (j1.getGold() >= (12 + j1.getNivel())) {
-                j1.setGold(j1.getGold() - (12 + j1.getNivel()));
+                    int cantidadFuego = 0;
+                    if (objetosSalud.containsKey("fuego")) {
+                        cantidadFuego = objetosSalud.get("fuego");
+                    }
+                    cantidadFuego++;
+                    objetosSalud.put("fuego", cantidadFuego);
 
-                int cantidadMana = 0;
-                if (objetosSalud.containsKey("mana")) {
-                    cantidadMana = objetosSalud.get("mana");
+                    System.out.println("Compraste una poción de resistencia al fuego (Gold: " + j1.getGold() + ")");
+                } else {
+                    System.out.println("Te faltan monedas \n");
                 }
-                cantidadMana++;
-                objetosSalud.put("mana", cantidadMana);
+                break;
 
-                System.out.println("Compraste una poción de mana (Gold: " + j1.getGold() + ")");
-            } else {
-                System.out.println("Te faltan monedas \n");
-            }
-            break;
+            case 0: // SALIR
+                System.out.println("");
+                break;
 
-        case 8: // POCION RESISTENCIA FUEGO
-            if (j1.getGold() >= (15 + j1.getNivel())) {
-                j1.setGold(j1.getGold() - (15 + j1.getNivel()));
-
-                int cantidadFuego = 0;
-                if (objetosSalud.containsKey("fuego")) {
-                    cantidadFuego = objetosSalud.get("fuego");
-                }
-                cantidadFuego++;
-                objetosSalud.put("fuego", cantidadFuego);
-
-                System.out.println("Compraste una poción de resistencia al fuego (Gold: " + j1.getGold() + ")");
-            } else {
-                System.out.println("Te faltan monedas \n");
-            }
-            break;
-
-        case 0: // SALIR
-            System.out.println("");
-            break;
-
-        default:
-            System.out.println("Illo compae, no me ralles la cabeza \n");
-            break;
+            default:
+                System.out.println("Illo compae, no me ralles la cabeza \n");
+                break;
+        }
     }
-}
-    
-    
 
 }
