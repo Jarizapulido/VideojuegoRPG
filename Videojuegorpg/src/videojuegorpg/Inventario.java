@@ -72,6 +72,8 @@ public class Inventario implements Serializable {
                 + "   /      \\                (    )                    (    )                       (    )\n"
                 + "  |  (  )  |               ( VV )                    ( MM )                       ( FF )\n"
                 + "   \\______/                (____)                    (____)                       (____)\n"
+                + ""
+                + "Pulsa enter para salir"
         );
 
         for (Map.Entry<String, Integer> entry : cantidadObjetos.entrySet()) {
@@ -112,15 +114,17 @@ public class Inventario implements Serializable {
             case VIDA:
                 if (cantidadObjetos.containsKey("vida")) {
                     int cantidadVida = cantidadObjetos.get("vida");
-                    if (cantidadVida > 0) {
-                        System.out.println("Te has bebido una poción de vida \n");
-                        int nuevaPS = j1.getPS() + 10;
-                        if (nuevaPS > j1.getPSMax()) {
-                            j1.setPS(j1.getPSMax());
-                        } else {
-                            j1.setPS(nuevaPS);
-                        }
+                    System.out.println("Te has bebido una poción de vida \n");
+                    int nuevaPS = j1.getPS() + objetosSalud.get("vida");
+                    if (nuevaPS > j1.getPSMax()) {
+                        j1.setPS(j1.getPSMax());
+                    } else {
+                        j1.setPS(nuevaPS);
+                    }
+                    if (cantidadVida > 1) {
+
                         cantidadVida--;
+                        cantidadObjetos.put("vida", cantidadVida);
                     } else {
                         objetosSalud.remove("vida");
                         cantidadObjetos.remove("vida");
@@ -134,15 +138,16 @@ public class Inventario implements Serializable {
             case MANA:
                 if (cantidadObjetos.containsKey("mana")) {
                     int cantidadMana = cantidadObjetos.get("mana");
-                    if (cantidadMana > 0) {
-                        System.out.println("Te has bebido una poción de mana \n");
-                        int nuevoPM = j1.getPM() + 15;
-                        if (nuevoPM > j1.getPMMax()) {
-                            j1.setPM(j1.getPMMax());
-                        } else {
-                            j1.setPM(nuevoPM);
-                        }
+                    System.out.println("Te has bebido una poción de mana \n");
+                    int nuevoPM = j1.getPM() + objetosSalud.get("mana");
+                    if (nuevoPM > j1.getPMMax()) {
+                        j1.setPM(j1.getPMMax());
+                    } else {
+                        j1.setPM(nuevoPM);
+                    }
+                    if (cantidadMana > 1) {
                         cantidadMana--;
+                        cantidadObjetos.put("mana", cantidadMana);
                     } else {
                         objetosSalud.remove("mana");
                         cantidadObjetos.remove("mana");
@@ -156,10 +161,11 @@ public class Inventario implements Serializable {
             case FUEGO:
                 if (cantidadObjetos.containsKey("fuego")) {
                     int cantidadFuego = cantidadObjetos.get("fuego");
-                    if (cantidadFuego > 0) {
-                        System.out.println("Te has usado una poción antiquemaduras \n");
-                        j1.setQuemado(false);
+                    System.out.println("Te has usado una poción antiquemaduras \n");
+                    j1.setQuemado(false);
+                    if (cantidadFuego > 1) {
                         cantidadFuego--;
+                        cantidadObjetos.put("fuego", cantidadFuego);
                     } else {
                         objetosSalud.remove("fuego");
                         cantidadObjetos.remove("fuego");
@@ -173,15 +179,14 @@ public class Inventario implements Serializable {
             case ESPADA:
                 if (cantidadObjetos.containsKey("espada")) {
                     int cantidadEspadas = cantidadObjetos.get("espada");
-                    if (cantidadEspadas > 0) {
-                        j1.setPA(j1.getPA() + 1);
-                        System.out.println("Has equipado una espada. Daño aumentado en 1");
+                    j1.setPA(j1.getPA() + objetosAtaque.get("espada"));
+                    System.out.println("Has equipado una espada. Daño aumentado en " + objetosAtaque.get("espada"));
+                    if (cantidadEspadas > 1) {
                         cantidadEspadas--;
+                        cantidadObjetos.put("espada", cantidadEspadas);
                     } else {
                         objetosAtaque.remove("espada");
                         cantidadObjetos.remove("espada");
-                        System.out.println("No tienes espadas para equipar \n");
-
                     }
                 } else {
                     System.out.println("No tienes espadas para equipar \n");
@@ -191,11 +196,12 @@ public class Inventario implements Serializable {
             case COLLAR:
                 if (cantidadObjetos.containsKey("collar")) {
                     int cantidadCollares = cantidadObjetos.get("collar");
-                    if (cantidadCollares > 0) {
-                        int psMaxActual = j1.getPSMax();
-                        j1.setPSMax(psMaxActual + cantidadCollares);
-                        System.out.println("Has equipado un collar. Vida máxima aumentada en " + cantidadCollares);
+                    int psMaxActual = j1.getPSMax();
+                    j1.setPSMax(psMaxActual + objetosAtaque.get("collar"));
+                    System.out.println("Has equipado un collar. Vida máxima aumentada en " + objetosAtaque.get("collar"));
+                    if (cantidadCollares > 1) {
                         cantidadCollares--;
+                        cantidadObjetos.put("collar", cantidadCollares);
                     } else {
                         objetosAtaque.remove("collar");
                         cantidadObjetos.remove("collar");
@@ -209,11 +215,12 @@ public class Inventario implements Serializable {
             case ARMADURA:
                 if (cantidadObjetos.containsKey("armadura")) {
                     int cantidadArmaduras = cantidadObjetos.get("armadura");
-                    if (cantidadArmaduras > 0) {
-                        int armorActual = j1.getArmor();
-                        j1.setArmor(armorActual + cantidadArmaduras);
-                        System.out.println("Has equipado una armadura. Armor aumentada en " + cantidadArmaduras);
+                    int armorActual = j1.getArmor();
+                    j1.setArmor(armorActual + objetosAtaque.get("armadura"));
+                    System.out.println("Has equipado una armadura. Armor aumentada en " + objetosAtaque.get("armadura"));
+                    if (cantidadArmaduras > 1) {
                         cantidadArmaduras--;
+                        cantidadObjetos.put("armadura", cantidadArmaduras);
 
                     } else {
                         objetosAtaque.remove("armadura");
@@ -229,11 +236,12 @@ public class Inventario implements Serializable {
             case BOTAS:
                 if (cantidadObjetos.containsKey("botas")) {
                     int cantidadBotas = cantidadObjetos.get("botas");
-                    if (cantidadBotas > 0) {
-                        int velocidadActual = j1.getVel();
-                        j1.setVel(velocidadActual + cantidadBotas);
-                        System.out.println("Has equipado botas. Velocidad aumentada en " + cantidadBotas);
+                    int velocidadActual = j1.getVel();
+                    j1.setVel(velocidadActual + objetosAtaque.get("botas"));
+                    System.out.println("Has equipado botas. Velocidad aumentada en " + objetosAtaque.get("botas"));
+                    if (cantidadBotas > 1) {
                         cantidadBotas--;
+                        cantidadObjetos.put("botas", cantidadBotas);
                     } else {
                         objetosAtaque.remove("botas");
                         cantidadObjetos.remove("botas");
@@ -247,11 +255,12 @@ public class Inventario implements Serializable {
             case ANILLO:
                 if (cantidadObjetos.containsKey("anillo")) {
                     int cantidadAnillos = cantidadObjetos.get("anillo");
-                    if (cantidadAnillos > 0) {
-                        int pmMaxActual = j1.getPMMax();
-                        j1.setPMMax(pmMaxActual + cantidadAnillos);
-                        System.out.println("Has equipado un anillo. Mana máxima aumentada en " + cantidadAnillos);
+                    int pmMaxActual = j1.getPMMax();
+                    j1.setPMMax(pmMaxActual + objetosAtaque.get("anillo"));
+                    System.out.println("Has equipado un anillo. Mana máxima aumentada en " + objetosAtaque.get("anillo"));
+                    if (cantidadAnillos > 1) {
                         cantidadAnillos--;
+                        cantidadObjetos.put("anillo", cantidadAnillos);
                     } else {
                         objetosAtaque.remove("anillo");
                         cantidadObjetos.remove("anillo");
@@ -282,18 +291,7 @@ public class Inventario implements Serializable {
                 if (j1.getGold() >= (5 + j1.getNivel())) {
                     j1.setGold(j1.getGold() - (5 + j1.getNivel()));
 
-                    int cantidadEspadas = 0;
-                    if (cantidadObjetos.containsKey("espada")) {
-                        cantidadEspadas = cantidadObjetos.get("espada");
-                    }
-                    cantidadEspadas++;
-                    cantidadObjetos.put("espada", cantidadEspadas);
-
-                    int dañoActual = 0;
-                    if (objetosAtaque.containsKey("espada")) {
-                        dañoActual = objetosAtaque.get("espada");
-                    }
-                    objetosAtaque.put("espada", dañoActual + cantidadEspadas);
+                    agregarObjetoAtaque("espada", 2);
 
                     System.out.println("Compraste una espada (Gold: " + j1.getGold() + ")");
                 } else {
@@ -305,16 +303,7 @@ public class Inventario implements Serializable {
                 if (j1.getGold() >= (7 + j1.getNivel())) {
                     j1.setGold(j1.getGold() - (7 + j1.getNivel()));
 
-                    int cantidadCollar = 0;
-                    if (cantidadObjetos.containsKey("collar")) {
-                        cantidadCollar = cantidadObjetos.get("collar");
-                    }
-                    cantidadCollar++;
-                    cantidadObjetos.put("collar", cantidadCollar);
-
-                    int psMaxActual = j1.getPSMax();
-                    j1.setPSMax(psMaxActual + 3 + cantidadCollar);
-
+                    agregarObjetoAtaque("collar", 5);
                     System.out.println("Compraste un colgante con forma de corazón (Gold: " + j1.getGold() + ")");
                 } else {
                     System.out.println("Te faltan monedas \n");
@@ -325,15 +314,7 @@ public class Inventario implements Serializable {
                 if (j1.getGold() >= (10 + j1.getNivel())) {
                     j1.setGold(j1.getGold() - (10 + j1.getNivel()));
 
-                    int cantidadArmadura = 0;
-                    if (cantidadObjetos.containsKey("armadura")) {
-                        cantidadArmadura = cantidadObjetos.get("armadura");
-                    }
-                    cantidadArmadura++;
-                    cantidadObjetos.put("armadura", cantidadArmadura);
-
-                    int armorActual = j1.getArmor();
-                    j1.setArmor(armorActual + cantidadArmadura);
+                    agregarObjetoAtaque("armadura", 1);
 
                     System.out.println("Compraste una armadura (Gold: " + j1.getGold() + ")");
                 } else {
@@ -345,15 +326,7 @@ public class Inventario implements Serializable {
                 if (j1.getGold() >= (6 + j1.getNivel())) {
                     j1.setGold(j1.getGold() - (6 + j1.getNivel()));
 
-                    int cantidadBotas = 0;
-                    if (cantidadObjetos.containsKey("botas")) {
-                        cantidadBotas = cantidadObjetos.get("botas");
-                    }
-                    cantidadBotas++;
-                    cantidadObjetos.put("botas", cantidadBotas);
-
-                    int velActual = j1.getVel();
-                    j1.setVel(velActual + 2 + cantidadBotas);
+                    agregarObjetoAtaque("botas", 4);
 
                     System.out.println("Compraste unas botas (Gold: " + j1.getGold() + ")");
                 } else {
@@ -365,15 +338,7 @@ public class Inventario implements Serializable {
                 if (j1.getGold() >= (10 + j1.getNivel())) {
                     j1.setGold(j1.getGold() - (10 + j1.getNivel()));
 
-                    int cantidadAnillo = 0;
-                    if (cantidadObjetos.containsKey("anillo")) {
-                        cantidadAnillo = cantidadObjetos.get("anillo");
-                    }
-                    cantidadAnillo++;
-                    cantidadObjetos.put("anillo", cantidadAnillo);
-
-                    int pmMaxActual = j1.getPMMax();
-                    j1.setPMMax(pmMaxActual + 5 + cantidadAnillo);
+                    agregarObjetoAtaque("anillo", 5);
 
                     System.out.println("Compraste un anillo mágico (Gold: " + j1.getGold() + ")");
                 } else {
@@ -385,12 +350,7 @@ public class Inventario implements Serializable {
                 if (j1.getGold() >= (8 + j1.getNivel())) {
                     j1.setGold(j1.getGold() - (8 + j1.getNivel()));
 
-                    int cantidadVida = 0;
-                    if (objetosSalud.containsKey("vida")) {
-                        cantidadVida = objetosSalud.get("vida");
-                    }
-                    cantidadVida++;
-                    objetosSalud.put("vida", cantidadVida);
+                    agregarObjetoVida("vida", 15);
 
                     System.out.println("Compraste una poción de vida (Gold: " + j1.getGold() + ")");
                 } else {
@@ -402,12 +362,7 @@ public class Inventario implements Serializable {
                 if (j1.getGold() >= (12 + j1.getNivel())) {
                     j1.setGold(j1.getGold() - (12 + j1.getNivel()));
 
-                    int cantidadMana = 0;
-                    if (objetosSalud.containsKey("mana")) {
-                        cantidadMana = objetosSalud.get("mana");
-                    }
-                    cantidadMana++;
-                    objetosSalud.put("mana", cantidadMana);
+                    agregarObjetoVida("mana", 15);
 
                     System.out.println("Compraste una poción de mana (Gold: " + j1.getGold() + ")");
                 } else {
@@ -419,12 +374,7 @@ public class Inventario implements Serializable {
                 if (j1.getGold() >= (15 + j1.getNivel())) {
                     j1.setGold(j1.getGold() - (15 + j1.getNivel()));
 
-                    int cantidadFuego = 0;
-                    if (objetosSalud.containsKey("fuego")) {
-                        cantidadFuego = objetosSalud.get("fuego");
-                    }
-                    cantidadFuego++;
-                    objetosSalud.put("fuego", cantidadFuego);
+                    agregarObjetoAtaque("fuego", 1);
 
                     System.out.println("Compraste una poción de resistencia al fuego (Gold: " + j1.getGold() + ")");
                 } else {
