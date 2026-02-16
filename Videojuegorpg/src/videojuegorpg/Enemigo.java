@@ -4,6 +4,10 @@
  */
 package videojuegorpg;
 import java.lang.Math;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Random;
 
 /**
  * Clase que gestiona las acciones y caracteristicas de los enemigos
@@ -255,6 +259,26 @@ public class Enemigo implements HUD{
         j1Gold += gold;
         j1.setGold(j1Gold);
     }
+    
+    public static HashMap<String, Enemigo> añadirEnemigos(Jugador j1) {
+    HashMap<String, Enemigo> enemigos = new HashMap<>();
+
+    // Lista de nombres de enemigos
+    ArrayList<String> nombres = new ArrayList<>(
+        Arrays.asList(
+            "Goblin","Orco"
+        )
+    );
+    // Crear un enemigo por cada nombre
+    for (String nombre : nombres) {
+        Enemigo nuevo = new Enemigo(nombre, j1.getNivel());
+        nuevo.calcularEstadisticasEnemigo(j1);
+        enemigos.put(nombre, nuevo);
+    }
+    return enemigos;
+}
+
+
     
     @Override
     public void mostrarClases(){

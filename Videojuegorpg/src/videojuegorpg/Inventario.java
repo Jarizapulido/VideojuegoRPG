@@ -58,7 +58,7 @@ public class Inventario implements Serializable {
                 + "                                                 ");
         System.out.println("===============================================\n");
         System.out.println(
-                "    ESPADA            COLLAR VIDA              ARMADURA                  BOTAS\n"
+                "    ESPADA["+cantidadObjetos.get("espada")+"]            COLLAR VIDA              ARMADURA                  BOTAS\n"
                 + "     />                   __\\/__                    /========\\                ___     ___\n"
                 + " (===(============>      /      \\                  |  [____]  |              |   |   |   |\n"
                 + "     \\>                 |   <3   |                 |  |    |  |              |___|   |___|\n"

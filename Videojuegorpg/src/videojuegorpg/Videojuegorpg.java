@@ -7,7 +7,12 @@ package videojuegorpg;
 import java.io.FileOutputStream;
 import java.io.*;
 import java.io.ObjectOutputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Random;
 import java.util.Scanner;
+import java.util.Set;
 
 /**
  *
@@ -32,9 +37,10 @@ public class Videojuegorpg {
         String[] nombreClase = {"Mago", "Guerrero", "Picaro", "Tanque", "Clerigo"}; //Esta variable me permite elegir clase seleccionando su pusicion para que el usuario no se equivque al escribirla
         boolean escapar = false;
         int contadorCombates = 1;
-        Jugador j1= null;
-        Inventario i1= null;
-        
+        Jugador j1 = null;
+        Inventario i1 = null;
+        HashMap<String, Enemigo> enemigos = null;
+        ArrayList<Enemigo> listaEnemigos = null;
 
         String[] nombresE = {"Yasi", "Guille", "Cham", "Javi", "Pablo", "Katherine", "Tomas", "Fernando"}; //Este array me guarda los nombre de los enemigos
 
@@ -49,108 +55,105 @@ public class Videojuegorpg {
                 + "                                                                                                                                                                 \n"
                 + "                                                                                                                                                                 ");
 
-        do{
-        System.out.println("1.NUEVA PARTIDA");
-        System.out.println("2.CARGAR PARTIDA");
-        System.out.println("");
-        
-        opcion2 = teclado.nextInt();
-        }while(opcion2!=1 && opcion2!=2);
-        
-        if(opcion2==1){
-
-        
-        System.out.println("                                             _______________________\n"
-                + "   _______________________-------------------                       `\\\n"
-                + " /:--__                                                              |\n"
-                + "||< > |                                   ___________________________/\n"
-                + "| \\__/_________________-------------------                         |\n"
-                + "|                                                                  |\n"
-                + " |                       THE LORD OF THE LAWS                       |\n"
-                + " |                                                                  |\n"
-                + " |    \"Hola viajero, sentimos informarle de que ha sido sentenciado |\n"
-                + "  |      a muerte por el poder y derecho del Señor Ausente, usted     |\n"
-                + "  |      al igual que otros muchos ha sido convocado al aula 2.1      |\n"
-                + "  |        donde le espera una larga y agonica disputa por su vida,   |\n"
-                + "  |         pero nuestro poderoso señor le ha concedido una pequeña  |\n"
-                + "   |       oportunidad para conservar la vida, tendra que pelear     |\n"
-                + "   |       contra sus hordas de monstruos de DAM, el los llama      |\n"
-                + "   |     'programadores', criaturas que no saben lo que es la luz.    |\n"
-                + "  |       Si sobrevive, tendra el placer de perecer ante el amo.     |\n"
-                + "  |        Buena suerte.                         ____________________|_\n"
-                + "  |  ___________________-------------------------                      `\\\n"
-                + "  |/`--_                                                                 |\n"
-                + "  ||[ ]||                                            ___________________/\n"
-                + "   \\===/___________________--------------------------\n");
-
-        System.out.print("Introduce tu nombre: ");
-        nombreJ = teclado.nextLine();
         do {
-            System.out.println("                                                                                                                                                             .                                                           \n"
-                    + "                                                                                                                                                            /.\\                                                          \n"
-                    + "                                                                                                                                                            |.|                                                          \n"
-                    + "                                                                                                                                                            |.|                                                          \n"
-                    + "                                                                                                                                                            |.|                                                          \n"
-                    + "                                                                                                                                                            |.|   ,'`.                                                   \n"
-                    + "                                                                                                                                                            |.|  ;\\  /:                                                  \n"
-                    + "                                                                                                                                                            |.| /  \\/  \\                                                 \n"
-                    + "                                                                                                                                                            |.|<.<_\\/_>,>                                                \n"
-                    + "                                  ....                                                                                                                      |.| \\`.::,'/                                   \\ : /         \n"
-                    + "                                .'' .'''                                                                              .;;,.                                 |.|,'.'||'/.                                      '-: __ :-' \n"
-                    + ".                             .'   :                                                                                ; '\" ;\\ \\//                          ,-'|.|.`.____,'`.                                    -:  )(_ :--\n"
-                    + "\\                          .:    :                                                                                 \\|a (a|7 \\//                        ,' .`|.| `.____,;/ \\                                   -' |r-_i'- \n"
-                    + " \\                        _:    :       ..----.._                                                                  j| ..  | ||/                       ,'=-.`|.|\\ .   \\ |,':                           ,sSSSSs,   (2-,7   \n"
-                    + "  \\                    .:::.....:::.. .'         ''.                          ;_.JL___;                           //'.--.')\\-,/                      /_   :)|.|.`.___:,:,'|.                          sS';:'`Ss   )-j    \n"
-                    + "   \\                 .'  #-. .-######'     #        '.                        F\"-/\\_-7L                         .-||- '' ||/  `-.                   (  `-:;\\|.|.`.)  |.`-':,\\                        ;K e (e s7  /  (    \n"
-                    + "    \\                 '.##'/ ' ################       :                       | a/ e | \\                       ;  | \\ |/ |/ L.  ,|                  /.   /  ;.:--'   |    | ,`.                       S, ''  SJ (  ;/    \n"
-                    + "     \\                  #####################         :                      ,L,c;,.='/;,                      f\\ |\\| Y  || \\ '._\\                 / _>-'._.'-'.     |.   |' / )._                    sL_~~_;(S_)  _7    \n"
-                    + "      \\               ..##.-.#### .''''###'.._        :                   _,-;;S:;:S;;:' '--._                j | \\|     (| |   | |               :.'    ((.__;/     |    |._ /__ `.___   |,          'J)_.-' />'-' `Z   \n"
-                    + "       \\             :--:########:            '.    .' :                 ;. \\;;s:::s;;: .'   /\\              |  L_\\         L.__: |               `.>._.-' |)=(      |.   ;  '--.._,`-.`. j J         /-;-A'-'|'--'-j\\   \n"
-                    + "        \\..__...--.. :--:#######.'   '.         '.     :                /  \\  ;::::;;  /    /  \\              \\(  '-.,-,    |   ; |                        ',--'`-._ | _,:          `='`'  L L        )  |/   :    /  \\  \n"
-                    + "        :     :  : : '':'-:'':'::        .         '.  .'              / ,  k ;S';;'S.'    j __,l              |'-.'.L_rr>  f--f  |                        /_`-. `..`:'/_.\\                 \\ \\       | | |    '._.'|  L \n"
-                    + "        '---'''..: :    ':    '..'''.      '.        :'             ,---/| /  /S   /S '.   |'   ; .-=,,______,--------- J-. ;  ;__                        :__``--..\\\\_/_..:                  \\ \\      | | |       | \\  J \n"
-                    + "           \\  :: : :     '      ''''''.     '.      .:             ,Ljjj |/|.' s .' s   \\  L    |    ``\"-,__   |  |      h  |  f  '--.__                  |  ``--..,:;\\__.|                   \\ \\    _/ | |       |  ',| \n"
-                    + "            \\ ::  : :     '            '.      '      :            LL,_ ]( \\    /    '.  '.||   ;        `--;;--,_       h  f-j   |   __;==-.             |`--..__/:;  :__|                    \\ L.,' | | |       |   |/ \n"
-                    + "             \\::   : :           ....' ..:       '     '.          ||\\ > /  ;-.'_.-.___\\.-'(|==\"(             / `-''-,,__J,'  \\_..--:'-'     '            `._____:-;_,':__;                   _;-r-<_.| \\=\\    __.;  _/  \n"
-                    + "              \\::  : :    .....####\\ .~~.:.             :          JJ,\" /   |_  [   ]     _]|   /             | |    `' --L7//'-'`|                        |:'    /::'  `|                      {_}\"  L-'  '--'   / /|   \n"
-                    + "               \\':.:.:.:'#########.===. ~ |.'-.   . '''.. :         LL\\/   ,' '--'-'-----'  \\  (              | ,     ||  h    |  (                        |,---.:  :,-'`;                            |   ,      |  \\|   \n"
-                    + "                \\    .'  ########## \\ \\ _.' '. '-.       '''.       ||     ;      |          |  >             | ;     | \\ J    j   |                       : __  )  ;__,'\\                            |   |      |   \")  \n"
-                    + "                :\\  :     ########   \\ \\      '.  '-.        :      JJ     |      |\\         |,/              | L__   | |  L_.'    |                       \\' ,`/   \\__  :                            L   ;|     |   /|  \n"
-                    + "               :  \\'    '   #### :    \\ \\      :.    '-.      :      LL    |      ||       ' |                |   |'-.| L.'h  |  : |                       :. |,:   :  `./                           /|    ;     |  / |  \n"
-                    + "              :  .'\\   :'  :     :     \\ \\       :      '-.    :     ||    |      ||       . |                |;  \\     |  J ; : : |                       | `| |   |   |:                          | |    ;     |  ) |  \n"
-                    + "             : .'  .\\  '  :      :     :\\ \\       :        '.   :    JJ    /_     ||       ;_|                | :  (    \\  'L| : : |                       |  | |   |   ||                         |  |    ;|    | /  |  \n"
-                    + "             ::   :  \\'  :.      :     : \\ \\      :          '. :     LL   L \"==='|i======='_|                | ;   \\'.--|    \\  : |                       |  | |   |   ||                         | ;|    ||    | |  |  \n"
-                    + "             ::. :    \\  : :      :    ;  \\ \\     :           '.:     ||    i----' '-------';                 | | : \\    \\-, /`\\ : |                       |  | |   '   ||                         L-'|____||    )/   |  \n"
-                    + "              : ':    '\\\\ :  :     :     :  \\:\\     :        ..'      JJ    ';-----.------,-'                 L-'-;__\\   \\\\ '  | | |                       |  : |    \\  ||                             % %/ '-,- /    /  \n"
-                    + "                 :    ' \\ :        :     ;  \\|      :   .'''           LL     L_.__J,'---;'                           ;   \\\\   |'L_j                       |  ; :    :  ||                     snd     |% |   \\%/_    |  \n"
-                    + "                 '.   '  \\:                         :.''               ||      |   ,|    (                            _>  _|   |                           | / ,;    |\\,'`.                         ___%  (   )% |'-; |  \n"
-                    + "                  .:..... \\:       :            ..''                   JJ     .'=  (|  ,_|                           <___/ /-  \\                           ;-.(,'    '-._,-`.                     C;.---..'   >%,(   \"'  \n"
-                    + "                 '._____|'.\\......'''''''.:..'''                        LL   /    .'L_    \\                               /    /                         ,'-.//          `--'                                /%% /       \n"
-                    + "                            \\                                           ||   '---'    '.___>                              '---'                          `---'                                              Cccc'        ");
-            System.out.println("                          === Mago(0)===                                 ===Guerrero(1)===                     ===Picaro(2)===                            ===Tanque(3)===                            ===Clerigo(4)=== ");
-            System.out.println("                      Ataque Especial: 15 mana                        Ataque Especial: 10 mana              Ataque Especial: 20 mana                   Ataque Especial: 10 mana                  Ataque Especial: 10 mana");
-            System.out.println("                      Ignora armadura                                 Hacer doble tirada                    Hace doble de daño                         Sube su armadura                          Se cura");
-            System.out.println("Introduce tu clase: ");
-            numeroClase = teclado.nextInt();
-
+            System.out.println("1.NUEVA PARTIDA");
+            System.out.println("2.CARGAR PARTIDA");
             System.out.println("");
-            if ((numeroClase < 0 || numeroClase > 4)) {
-                System.out.println("Esta opcion no esta disponible");
-            }
-        } while (numeroClase < 0 || numeroClase > 4);
 
-         j1 = new Jugador(nombreJ, nombreClase[numeroClase]);
-         i1 = new Inventario();
-        j1.iniciarClase();
-        }
-        
-        else{
+            opcion2 = teclado.nextInt();
+        } while (opcion2 != 1 && opcion2 != 2);
+
+        if (opcion2 == 1) {
+
+            System.out.println("                                             _______________________\n"
+                    + "   _______________________-------------------                       `\\\n"
+                    + " /:--__                                                              |\n"
+                    + "||< > |                                   ___________________________/\n"
+                    + "| \\__/_________________-------------------                         |\n"
+                    + "|                                                                  |\n"
+                    + " |                       THE LORD OF THE LAWS                       |\n"
+                    + " |                                                                  |\n"
+                    + " |    \"Hola viajero, sentimos informarle de que ha sido sentenciado |\n"
+                    + "  |      a muerte por el poder y derecho del Señor Ausente, usted     |\n"
+                    + "  |      al igual que otros muchos ha sido convocado al aula 2.1      |\n"
+                    + "  |        donde le espera una larga y agonica disputa por su vida,   |\n"
+                    + "  |         pero nuestro poderoso señor le ha concedido una pequeña  |\n"
+                    + "   |       oportunidad para conservar la vida, tendra que pelear     |\n"
+                    + "   |       contra sus hordas de monstruos de DAM, el los llama      |\n"
+                    + "   |     'programadores', criaturas que no saben lo que es la luz.    |\n"
+                    + "  |       Si sobrevive, tendra el placer de perecer ante el amo.     |\n"
+                    + "  |        Buena suerte.                         ____________________|_\n"
+                    + "  |  ___________________-------------------------                      `\\\n"
+                    + "  |/`--_                                                                 |\n"
+                    + "  ||[ ]||                                            ___________________/\n"
+                    + "   \\===/___________________--------------------------\n");
+
+            System.out.print("Introduce tu nombre: ");
+            nombreJ = teclado.nextLine();
+            do {
+                System.out.println("                                                                                                                                                             .                                                           \n"
+                        + "                                                                                                                                                            /.\\                                                          \n"
+                        + "                                                                                                                                                            |.|                                                          \n"
+                        + "                                                                                                                                                            |.|                                                          \n"
+                        + "                                                                                                                                                            |.|                                                          \n"
+                        + "                                                                                                                                                            |.|   ,'`.                                                   \n"
+                        + "                                                                                                                                                            |.|  ;\\  /:                                                  \n"
+                        + "                                                                                                                                                            |.| /  \\/  \\                                                 \n"
+                        + "                                                                                                                                                            |.|<.<_\\/_>,>                                                \n"
+                        + "                                  ....                                                                                                                      |.| \\`.::,'/                                   \\ : /         \n"
+                        + "                                .'' .'''                                                                              .;;,.                                 |.|,'.'||'/.                                      '-: __ :-' \n"
+                        + ".                             .'   :                                                                                ; '\" ;\\ \\//                          ,-'|.|.`.____,'`.                                    -:  )(_ :--\n"
+                        + "\\                          .:    :                                                                                 \\|a (a|7 \\//                        ,' .`|.| `.____,;/ \\                                   -' |r-_i'- \n"
+                        + " \\                        _:    :       ..----.._                                                                  j| ..  | ||/                       ,'=-.`|.|\\ .   \\ |,':                           ,sSSSSs,   (2-,7   \n"
+                        + "  \\                    .:::.....:::.. .'         ''.                          ;_.JL___;                           //'.--.')\\-,/                      /_   :)|.|.`.___:,:,'|.                          sS';:'`Ss   )-j    \n"
+                        + "   \\                 .'  #-. .-######'     #        '.                        F\"-/\\_-7L                         .-||- '' ||/  `-.                   (  `-:;\\|.|.`.)  |.`-':,\\                        ;K e (e s7  /  (    \n"
+                        + "    \\                 '.##'/ ' ################       :                       | a/ e | \\                       ;  | \\ |/ |/ L.  ,|                  /.   /  ;.:--'   |    | ,`.                       S, ''  SJ (  ;/    \n"
+                        + "     \\                  #####################         :                      ,L,c;,.='/;,                      f\\ |\\| Y  || \\ '._\\                 / _>-'._.'-'.     |.   |' / )._                    sL_~~_;(S_)  _7    \n"
+                        + "      \\               ..##.-.#### .''''###'.._        :                   _,-;;S:;:S;;:' '--._                j | \\|     (| |   | |               :.'    ((.__;/     |    |._ /__ `.___   |,          'J)_.-' />'-' `Z   \n"
+                        + "       \\             :--:########:            '.    .' :                 ;. \\;;s:::s;;: .'   /\\              |  L_\\         L.__: |               `.>._.-' |)=(      |.   ;  '--.._,`-.`. j J         /-;-A'-'|'--'-j\\   \n"
+                        + "        \\..__...--.. :--:#######.'   '.         '.     :                /  \\  ;::::;;  /    /  \\              \\(  '-.,-,    |   ; |                        ',--'`-._ | _,:          `='`'  L L        )  |/   :    /  \\  \n"
+                        + "        :     :  : : '':'-:'':'::        .         '.  .'              / ,  k ;S';;'S.'    j __,l              |'-.'.L_rr>  f--f  |                        /_`-. `..`:'/_.\\                 \\ \\       | | |    '._.'|  L \n"
+                        + "        '---'''..: :    ':    '..'''.      '.        :'             ,---/| /  /S   /S '.   |'   ; .-=,,______,--------- J-. ;  ;__                        :__``--..\\\\_/_..:                  \\ \\      | | |       | \\  J \n"
+                        + "           \\  :: : :     '      ''''''.     '.      .:             ,Ljjj |/|.' s .' s   \\  L    |    ``\"-,__   |  |      h  |  f  '--.__                  |  ``--..,:;\\__.|                   \\ \\    _/ | |       |  ',| \n"
+                        + "            \\ ::  : :     '            '.      '      :            LL,_ ]( \\    /    '.  '.||   ;        `--;;--,_       h  f-j   |   __;==-.             |`--..__/:;  :__|                    \\ L.,' | | |       |   |/ \n"
+                        + "             \\::   : :           ....' ..:       '     '.          ||\\ > /  ;-.'_.-.___\\.-'(|==\"(             / `-''-,,__J,'  \\_..--:'-'     '            `._____:-;_,':__;                   _;-r-<_.| \\=\\    __.;  _/  \n"
+                        + "              \\::  : :    .....####\\ .~~.:.             :          JJ,\" /   |_  [   ]     _]|   /             | |    `' --L7//'-'`|                        |:'    /::'  `|                      {_}\"  L-'  '--'   / /|   \n"
+                        + "               \\':.:.:.:'#########.===. ~ |.'-.   . '''.. :         LL\\/   ,' '--'-'-----'  \\  (              | ,     ||  h    |  (                        |,---.:  :,-'`;                            |   ,      |  \\|   \n"
+                        + "                \\    .'  ########## \\ \\ _.' '. '-.       '''.       ||     ;      |          |  >             | ;     | \\ J    j   |                       : __  )  ;__,'\\                            |   |      |   \")  \n"
+                        + "                :\\  :     ########   \\ \\      '.  '-.        :      JJ     |      |\\         |,/              | L__   | |  L_.'    |                       \\' ,`/   \\__  :                            L   ;|     |   /|  \n"
+                        + "               :  \\'    '   #### :    \\ \\      :.    '-.      :      LL    |      ||       ' |                |   |'-.| L.'h  |  : |                       :. |,:   :  `./                           /|    ;     |  / |  \n"
+                        + "              :  .'\\   :'  :     :     \\ \\       :      '-.    :     ||    |      ||       . |                |;  \\     |  J ; : : |                       | `| |   |   |:                          | |    ;     |  ) |  \n"
+                        + "             : .'  .\\  '  :      :     :\\ \\       :        '.   :    JJ    /_     ||       ;_|                | :  (    \\  'L| : : |                       |  | |   |   ||                         |  |    ;|    | /  |  \n"
+                        + "             ::   :  \\'  :.      :     : \\ \\      :          '. :     LL   L \"==='|i======='_|                | ;   \\'.--|    \\  : |                       |  | |   |   ||                         | ;|    ||    | |  |  \n"
+                        + "             ::. :    \\  : :      :    ;  \\ \\     :           '.:     ||    i----' '-------';                 | | : \\    \\-, /`\\ : |                       |  | |   '   ||                         L-'|____||    )/   |  \n"
+                        + "              : ':    '\\\\ :  :     :     :  \\:\\     :        ..'      JJ    ';-----.------,-'                 L-'-;__\\   \\\\ '  | | |                       |  : |    \\  ||                             % %/ '-,- /    /  \n"
+                        + "                 :    ' \\ :        :     ;  \\|      :   .'''           LL     L_.__J,'---;'                           ;   \\\\   |'L_j                       |  ; :    :  ||                     snd     |% |   \\%/_    |  \n"
+                        + "                 '.   '  \\:                         :.''               ||      |   ,|    (                            _>  _|   |                           | / ,;    |\\,'`.                         ___%  (   )% |'-; |  \n"
+                        + "                  .:..... \\:       :            ..''                   JJ     .'=  (|  ,_|                           <___/ /-  \\                           ;-.(,'    '-._,-`.                     C;.---..'   >%,(   \"'  \n"
+                        + "                 '._____|'.\\......'''''''.:..'''                        LL   /    .'L_    \\                               /    /                         ,'-.//          `--'                                /%% /       \n"
+                        + "                            \\                                           ||   '---'    '.___>                              '---'                          `---'                                              Cccc'        ");
+                System.out.println("                          === Mago(0)===                                 ===Guerrero(1)===                     ===Picaro(2)===                            ===Tanque(3)===                            ===Clerigo(4)=== ");
+                System.out.println("                      Ataque Especial: 15 mana                        Ataque Especial: 10 mana              Ataque Especial: 20 mana                   Ataque Especial: 10 mana                  Ataque Especial: 10 mana");
+                System.out.println("                      Ignora armadura                                 Hacer doble tirada                    Hace doble de daño                         Sube su armadura                          Se cura");
+                System.out.println("Introduce tu clase: ");
+                numeroClase = teclado.nextInt();
+
+                System.out.println("");
+                if ((numeroClase < 0 || numeroClase > 4)) {
+                    System.out.println("Esta opcion no esta disponible");
+                }
+            } while (numeroClase < 0 || numeroClase > 4);
+
+            j1 = new Jugador(nombreJ, nombreClase[numeroClase]);
+            i1 = new Inventario();
+            j1.iniciarClase();
+        } else {
             try {
                 ObjectInputStream cargar = new ObjectInputStream(new FileInputStream("partidaguardada.dat"));
                 j1 = (Jugador) cargar.readObject();
                 i1 = (Inventario) cargar.readObject();
-            } catch (IOException e) {
-                System.err.println("Error al cargar la partida" + e.toString());
+            } catch (IOException er) {
+                System.err.println("Error al cargar la partida" + er.toString());
             }
         }
         JefeFinal d = new JefeFinal();
@@ -211,9 +214,9 @@ public class Videojuegorpg {
                 ObjectOutputStream guardar = new ObjectOutputStream(new FileOutputStream("partidaguardada.dat"));
                 guardar.writeObject(j1);
                 guardar.writeObject(i1);
-            } catch (IOException e) {
+            } catch (IOException er) {
 
-                System.err.println("Error al guardar" + e.toString());
+                System.err.println("Error al guardar" + er.toString());
 
             }
 
@@ -221,164 +224,37 @@ public class Videojuegorpg {
 
                 // La primera opcion es luchar contra un enemigo
                 case 1:
+
                     Thread.sleep(500);
                     musica1.detenerMusicaFondo();
                     musica1.reproducirMusicaFondo("Sonidos/Fondo_Enemigo.wav");
-                    int enemigoRandom = (int) (Math.random() * 7); //Escojo uno de los 7 nombre al azar
-                    Enemigo e = new Enemigo(nombresE[enemigoRandom], 1); //Creo el objeto enemigo
+                    enemigos = Enemigo.añadirEnemigos(j1);
 
-                    System.out.println();
-                    System.out.println("--------------------------------------------");
-                    System.out.println("Has iniciado un nuevo combate contra " + e.getNombre());
-                    System.out.println();
-                    Thread.sleep(1500);
+                    // Convertimos los valores del HashMap en una lista (solo una vez)
+                    listaEnemigos = new ArrayList<>(enemigos.values());
+                    if (listaEnemigos.isEmpty()) {
+                        System.out.println("No hay mas enemigos");
+                    } else {
 
-                    e.calcularEstadisticasEnemigo(j1);
+                        // Elegimos un enemigo aleatorio
+                        Random random = new Random();
+                        Enemigo e = listaEnemigos.get(random.nextInt(listaEnemigos.size()));
 
-                    //Despues de calcular sus estadisticas de manera aleatoria se mostrara el combate
-                    do {
-                        mostrarCombate(j1, e);
+                        System.out.println();
+                        System.out.println("--------------------------------------------");
+                        System.out.println("Has iniciado un nuevo combate contra " + e.getNombre());
+                        System.out.println();
                         Thread.sleep(1500);
 
-                        // Depende de la velocidad el jugador o el enemigo atacara primero
-                        if (j1.getVel() > e.getVel()) {
-
-                            // --- JUGADOR ATACA PRIMERO ---
-                            if (j1.getPS() > 0) {
-
-                                System.out.print("1. Ataque Basico");
-                                System.out.println("   2. Ataque Especial");
-                                System.out.print("3. Usar Objetos");
-                                System.out.println("    4. Huir");
-                                ataque = teclado.nextInt();
-
-                                switch (ataque) {
-                                    case 1:
-                                        musica1.reproducirEfecto("Sonidos/Basico.wav");
-                                        j1.atacarEnemigo(e, true);
-                                        Thread.sleep(2000);
-                                        break;
-                                    case 2:
-                                        switch (j1.getClases()) {
-                                            case "Mago":
-                                                musica1.reproducirEfecto("Sonidos/Mago.wav");
-                                                break;
-                                            case "Guerrero":
-                                                musica1.reproducirEfecto("Sonidos/Especial_Guerrero.wav");
-                                                break;
-                                            case "Picaro":
-                                                musica1.reproducirEfecto("Sonidos/Picaro.wav");
-                                                break;
-                                            case "Tanque":
-                                                musica1.reproducirEfecto("Sonidos/Tanque.wav");
-                                                break;
-                                            case "Clerigo":
-                                                musica1.reproducirEfecto("Sonidos/Clerigo.wav");
-                                                break;
-
-                                        }
-                                        j1.atacarEnemigo(e, false);
-                                        Thread.sleep(2000);
-                                        break;
-                                    case 3:
-                                        musica1.reproducirEfecto("Sonidos/Pocion.wav");
-                                        i1.usarObjeto(j1);
-                                        Thread.sleep(2000);
-                                        break;
-                                    case 4:
-                                        musica1.reproducirEfecto("Sonidos/Huir.wav");
-                                        escapar = j1.escapar(e);
-                                        Thread.sleep(2000);
-                                        break;
-                                    default:
-                                        musica1.reproducirEfecto("Sonidos/Error.wav");
-                                        System.out.println("Esta opcion no esta disponible");
-                                        Thread.sleep(1200);
-                                        break;
-                                }
-
-                                mostrarCombate(j1, e);
-                                Thread.sleep(1500);
-                            }
-
-                            if (e.getPS() > 0 && !escapar) {
-                                e.atacar(j1);
-                                musica1.reproducirEfecto("Sonidos/Basico.wav");
-                                Thread.sleep(2000);
-                            }
-
-                        } else if (j1.getVel() < e.getVel()) {
-
-                            // --- ENEMIGO ATACA PRIMERO ---
-                            if (e.getPS() > 0) {
-                                e.atacar(j1);
-                                musica1.reproducirEfecto("Sonidos/Basico.wav");
-                                Thread.sleep(2000);
-                            }
-
+                        //Despues de calcular sus estadisticas de manera aleatoria se mostrara el combate
+                        do {
                             mostrarCombate(j1, e);
                             Thread.sleep(1500);
 
-                            if (j1.getPS() > 0) {
+                            // Depende de la velocidad el jugador o el enemigo atacara primero
+                            if (j1.getVel() > e.getVel()) {
 
-                                System.out.print("1. Ataque Basico");
-                                System.out.println("   2. Ataque Especial");
-                                System.out.print("3. Usar Objetos");
-                                System.out.println("    4. Huir");
-                                ataque = teclado.nextInt();
-
-                                switch (ataque) {
-                                    case 1:
-                                        musica1.reproducirEfecto("Sonidos/Basico.wav");
-                                        j1.atacarEnemigo(e, true);
-                                        Thread.sleep(2000);
-                                        break;
-                                    case 2:
-                                        switch (j1.getClases()) {
-                                            case "Mago":
-                                                musica1.reproducirEfecto("Sonidos/Mago.wav");
-                                                break;
-                                            case "Guerrero":
-                                                musica1.reproducirEfecto("Sonidos/Especial_Guerrero.wav");
-                                                break;
-                                            case "Picaro":
-                                                musica1.reproducirEfecto("Sonidos/Picaro.wav");
-                                                break;
-                                            case "Tanque":
-                                                musica1.reproducirEfecto("Sonidos/Tanque.wav");
-                                                break;
-                                            case "Clerigo":
-                                                musica1.reproducirEfecto("Sonidos/Clerigo.wav");
-                                                break;
-
-                                        }
-                                        j1.atacarEnemigo(e, false);
-                                        Thread.sleep(2000);
-                                        break;
-                                    case 3:
-                                        musica1.reproducirEfecto("Sonidos/Pocion.wav");
-                                        i1.usarObjeto(j1);
-                                        Thread.sleep(2000);
-                                        break;
-                                    case 4:
-                                        musica1.reproducirEfecto("Sonidos/Huir.wav");
-                                        escapar = j1.escapar(e);
-                                        Thread.sleep(2000);
-                                        break;
-                                    default:
-                                        musica1.reproducirEfecto("Sonidos/Error.wav");
-                                        System.out.println("Esta opcion no esta disponible");
-                                        Thread.sleep(1200);
-                                        break;
-                                }
-                            }
-
-                        } else {
-
-                            // --- IGUAL VELOCIDAD --- entonces genero un boleano aleatorio para ver quien empieza antes
-                            if (new java.util.Random().nextBoolean()) {
-
-                                // --- JUGADOR PRIMERO ---
+                                // --- JUGADOR ATACA PRIMERO ---
                                 if (j1.getPS() > 0) {
 
                                     System.out.print("1. Ataque Basico");
@@ -431,10 +307,10 @@ public class Videojuegorpg {
                                             Thread.sleep(1200);
                                             break;
                                     }
-                                }
 
-                                mostrarCombate(j1, e);
-                                Thread.sleep(1500);
+                                    mostrarCombate(j1, e);
+                                    Thread.sleep(1500);
+                                }
 
                                 if (e.getPS() > 0 && !escapar) {
                                     e.atacar(j1);
@@ -442,9 +318,9 @@ public class Videojuegorpg {
                                     Thread.sleep(2000);
                                 }
 
-                            } else {
+                            } else if (j1.getVel() < e.getVel()) {
 
-                                // --- ENEMIGO PRIMERO ---
+                                // --- ENEMIGO ATACA PRIMERO ---
                                 if (e.getPS() > 0) {
                                     e.atacar(j1);
                                     musica1.reproducirEfecto("Sonidos/Basico.wav");
@@ -507,32 +383,169 @@ public class Videojuegorpg {
                                             break;
                                     }
                                 }
+
+                            } else {
+
+                                // --- IGUAL VELOCIDAD --- entonces genero un boleano aleatorio para ver quien empieza antes
+                                if (new java.util.Random().nextBoolean()) {
+
+                                    // --- JUGADOR PRIMERO ---
+                                    if (j1.getPS() > 0) {
+
+                                        System.out.print("1. Ataque Basico");
+                                        System.out.println("   2. Ataque Especial");
+                                        System.out.print("3. Usar Objetos");
+                                        System.out.println("    4. Huir");
+                                        ataque = teclado.nextInt();
+
+                                        switch (ataque) {
+                                            case 1:
+                                                musica1.reproducirEfecto("Sonidos/Basico.wav");
+                                                j1.atacarEnemigo(e, true);
+                                                Thread.sleep(2000);
+                                                break;
+                                            case 2:
+                                                switch (j1.getClases()) {
+                                                    case "Mago":
+                                                        musica1.reproducirEfecto("Sonidos/Mago.wav");
+                                                        break;
+                                                    case "Guerrero":
+                                                        musica1.reproducirEfecto("Sonidos/Especial_Guerrero.wav");
+                                                        break;
+                                                    case "Picaro":
+                                                        musica1.reproducirEfecto("Sonidos/Picaro.wav");
+                                                        break;
+                                                    case "Tanque":
+                                                        musica1.reproducirEfecto("Sonidos/Tanque.wav");
+                                                        break;
+                                                    case "Clerigo":
+                                                        musica1.reproducirEfecto("Sonidos/Clerigo.wav");
+                                                        break;
+
+                                                }
+                                                j1.atacarEnemigo(e, false);
+                                                Thread.sleep(2000);
+                                                break;
+                                            case 3:
+                                                musica1.reproducirEfecto("Sonidos/Pocion.wav");
+                                                i1.usarObjeto(j1);
+                                                Thread.sleep(2000);
+                                                break;
+                                            case 4:
+                                                musica1.reproducirEfecto("Sonidos/Huir.wav");
+                                                escapar = j1.escapar(e);
+                                                Thread.sleep(2000);
+                                                break;
+                                            default:
+                                                musica1.reproducirEfecto("Sonidos/Error.wav");
+                                                System.out.println("Esta opcion no esta disponible");
+                                                Thread.sleep(1200);
+                                                break;
+                                        }
+                                    }
+
+                                    mostrarCombate(j1, e);
+                                    Thread.sleep(1500);
+
+                                    if (e.getPS() > 0 && !escapar) {
+                                        e.atacar(j1);
+                                        musica1.reproducirEfecto("Sonidos/Basico.wav");
+                                        Thread.sleep(2000);
+                                    }
+
+                                } else {
+
+                                    // --- ENEMIGO PRIMERO ---
+                                    if (e.getPS() > 0) {
+                                        e.atacar(j1);
+                                        musica1.reproducirEfecto("Sonidos/Basico.wav");
+                                        Thread.sleep(2000);
+                                    }
+
+                                    mostrarCombate(j1, e);
+                                    Thread.sleep(1500);
+
+                                    if (j1.getPS() > 0) {
+
+                                        System.out.print("1. Ataque Basico");
+                                        System.out.println("   2. Ataque Especial");
+                                        System.out.print("3. Usar Objetos");
+                                        System.out.println("    4. Huir");
+                                        ataque = teclado.nextInt();
+
+                                        switch (ataque) {
+                                            case 1:
+                                                musica1.reproducirEfecto("Sonidos/Basico.wav");
+                                                j1.atacarEnemigo(e, true);
+                                                Thread.sleep(2000);
+                                                break;
+                                            case 2:
+                                                switch (j1.getClases()) {
+                                                    case "Mago":
+                                                        musica1.reproducirEfecto("Sonidos/Mago.wav");
+                                                        break;
+                                                    case "Guerrero":
+                                                        musica1.reproducirEfecto("Sonidos/Especial_Guerrero.wav");
+                                                        break;
+                                                    case "Picaro":
+                                                        musica1.reproducirEfecto("Sonidos/Picaro.wav");
+                                                        break;
+                                                    case "Tanque":
+                                                        musica1.reproducirEfecto("Sonidos/Tanque.wav");
+                                                        break;
+                                                    case "Clerigo":
+                                                        musica1.reproducirEfecto("Sonidos/Clerigo.wav");
+                                                        break;
+
+                                                }
+                                                j1.atacarEnemigo(e, false);
+                                                Thread.sleep(2000);
+                                                break;
+                                            case 3:
+                                                musica1.reproducirEfecto("Sonidos/Pocion.wav");
+                                                i1.usarObjeto(j1);
+                                                Thread.sleep(2000);
+                                                break;
+                                            case 4:
+                                                musica1.reproducirEfecto("Sonidos/Huir.wav");
+                                                escapar = j1.escapar(e);
+                                                Thread.sleep(2000);
+                                                break;
+                                            default:
+                                                musica1.reproducirEfecto("Sonidos/Error.wav");
+                                                System.out.println("Esta opcion no esta disponible");
+                                                Thread.sleep(1200);
+                                                break;
+                                        }
+                                    }
+                                }
                             }
-                        }
 
-                    } while (j1.getPS() > 0 && e.getPS() > 0 && !escapar);
+                        } while (j1.getPS() > 0 && e.getPS() > 0 && !escapar);
 
-                    //Aqui se acaba el combate, depende de si se le ha quitado toda la vida al enemigo o te han derrotado saldra una pantalla u otra
-                    if (j1.getPS() <= 0) {
-                        Thread.sleep(100);
-                        musica1.detenerMusicaFondo();
-                        mostrarCombate(j1, e);
-                        musica1.reproducirMusicaFondo("Sonidos/Muerte.wav");
-                        Thread.sleep(7500);
-                        mostrarGameOver();
-                    } else if (e.getPS() <= 0) {
-                        mostrarCombateDerrotaEnemigo(j1, e);
-                        Thread.sleep(1500);
-                        musica1.reproducirEfecto("Sonidos/Comprar.wav");
-                        e.dropGold(j1);
-                        if (contadorCombates % 2 == 0) { //Aqui calculamos que cada dos combates se subira de nivel
+                        //Aqui se acaba el combate, depende de si se le ha quitado toda la vida al enemigo o te han derrotado saldra una pantalla u otra
+                        if (j1.getPS() <= 0) {
                             Thread.sleep(100);
                             musica1.detenerMusicaFondo();
-                            musica1.reproducirMusicaFondo("Sonidos/Subir_Stats.wav");
-                            j1.lvlUP(j1);
+                            mostrarCombate(j1, e);
+                            musica1.reproducirMusicaFondo("Sonidos/Muerte.wav");
+                            Thread.sleep(7500);
+                            mostrarGameOver();
+                        } else if (e.getPS() <= 0) {
+                            mostrarCombateDerrotaEnemigo(j1, e);
+                            Thread.sleep(1500);
+                            musica1.reproducirEfecto("Sonidos/Comprar.wav");
+                            e.dropGold(j1);
+                            enemigos.remove(e.getNombre()); 
+                            if (contadorCombates % 2 == 0) { //Aqui calculamos que cada dos combates se subira de nivel
+                                Thread.sleep(100);
+                                musica1.detenerMusicaFondo();
+                                musica1.reproducirMusicaFondo("Sonidos/Subir_Stats.wav");
+                                j1.lvlUP(j1);
+                            }
+                            contadorCombates++;
+                            break;
                         }
-                        contadorCombates++;
-                        break;
                     }
 
                     break;
@@ -601,7 +614,7 @@ public class Videojuegorpg {
                     break;
                 case 5: // Aqui se repite lo mismo que con el enemigo pero no puedes enfrentarte al jefe hasta alcanzar cierto nivel
 
-                    if (j1.getNivel() < 10) {
+                    if (!listaEnemigos.isEmpty()) {
                         musica1.reproducirEfecto("Sonidos/Error.wav");
                         System.out.println("==== NO TIENES NIVEL PARA ENFRENTARTE AL JEFE(te destruiria con un solo tetraedro del fuego) ====");
                         break;
@@ -963,11 +976,11 @@ public class Videojuegorpg {
 
                     }
                     break;
-                    
+
                 case 6:
-                    
+
                     System.out.println("ABANDONASTE");
-                    
+
                     break;
 
                 default:
@@ -1037,8 +1050,6 @@ public class Videojuegorpg {
         System.out.println("  \\_____/_/    \\_\\_|  |_|______|  \\____/   \\/   |______|_|  \\_\\");
         System.out.println();
     }
-
-    
 
     public static void mostrarFinal() {
         System.out.println("                            .     @$* @$3\n"
