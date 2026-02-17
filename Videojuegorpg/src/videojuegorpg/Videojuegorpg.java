@@ -9,10 +9,8 @@ import java.io.*;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
-import java.util.Set;
 
 /**
  *
@@ -39,6 +37,7 @@ public class Videojuegorpg {
         int contadorCombates = 1;
         Jugador j1 = null;
         Inventario i1 = null;
+        Enemigo e = null;
         HashMap<String, Enemigo> enemigos = null;
         ArrayList<Enemigo> listaEnemigos = null;
 
@@ -146,6 +145,9 @@ public class Videojuegorpg {
 
             j1 = new Jugador(nombreJ, nombreClase[numeroClase]);
             i1 = new Inventario();
+            enemigos = Enemigo.añadirEnemigos(j1);
+            // Convertimos los valores del HashMap en una lista (solo una vez)
+            listaEnemigos = new ArrayList<>(enemigos.values());
             j1.iniciarClase();
         } else {
             try {
@@ -228,17 +230,14 @@ public class Videojuegorpg {
                     Thread.sleep(500);
                     musica1.detenerMusicaFondo();
                     musica1.reproducirMusicaFondo("Sonidos/Fondo_Enemigo.wav");
-                    enemigos = Enemigo.añadirEnemigos(j1);
-
-                    // Convertimos los valores del HashMap en una lista (solo una vez)
-                    listaEnemigos = new ArrayList<>(enemigos.values());
+                    
                     if (listaEnemigos.isEmpty()) {
                         System.out.println("No hay mas enemigos");
                     } else {
 
                         // Elegimos un enemigo aleatorio
                         Random random = new Random();
-                        Enemigo e = listaEnemigos.get(random.nextInt(listaEnemigos.size()));
+                        e = listaEnemigos.get(random.nextInt(listaEnemigos.size()));
 
                         System.out.println();
                         System.out.println("--------------------------------------------");
@@ -536,7 +535,7 @@ public class Videojuegorpg {
                             Thread.sleep(1500);
                             musica1.reproducirEfecto("Sonidos/Comprar.wav");
                             e.dropGold(j1);
-                            enemigos.remove(e.getNombre()); 
+                            listaEnemigos.remove(e); 
                             if (contadorCombates % 2 == 0) { //Aqui calculamos que cada dos combates se subira de nivel
                                 Thread.sleep(100);
                                 musica1.detenerMusicaFondo();

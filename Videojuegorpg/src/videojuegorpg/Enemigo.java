@@ -265,10 +265,14 @@ public class Enemigo implements HUD{
 
     // Lista de nombres de enemigos
     ArrayList<String> nombres = new ArrayList<>(
-        Arrays.asList(
-            "Goblin","Orco"
-        )
-    );
+    Arrays.asList(
+        "Goblin","Orco","Trol","Esqueleto","Zombi",
+        "Vampiro","Hombre Lobo","Dragón","Bruja",
+        "Hechicero Oscuro","Demonio","Slime",
+        "Araña Gigante","Caballero Oscuro","Nigromante",
+        "Gárgola","Minotauro","Espectro","Quimera","Hidra"
+    )
+);
     // Crear un enemigo por cada nombre
     for (String nombre : nombres) {
         Enemigo nuevo = new Enemigo(nombre, j1.getNivel());
